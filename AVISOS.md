@@ -1,6 +1,18 @@
-# Autoría y recursos de terceros
+# Uso y créditos
 
-Invierno es un proyecto personal de [nelsonjhongp](https://github.com/nelsonjhongp). No se ha elegido una licencia abierta para el contenido original del proyecto. Cada componente de terceros conserva sus propias condiciones.
+Puedes jugar a Invierno gratis, descargarlo para jugar sin conexión y compartir [el enlace del juego](https://nelsonjhongp.github.io/invierno/).
+
+## Código
+
+La [licencia MIT](LICENSE) cubre únicamente el código original de Invierno. Puedes estudiarlo, modificarlo y distribuirlo, incluso en proyectos comerciales, conservando el aviso de copyright y la licencia en las copias o partes sustanciales del código.
+
+## Recursos del juego
+
+La música, portadas, grabaciones, imágenes, modelos, texturas y textos narrativos quedan fuera de MIT, incluso cuando están integrados en el HTML o el ejecutable. Para reutilizarlos en otro proyecto, consulta las condiciones de cada recurso o solicita permiso a su titular.
+
+El tocadiscos muestra el artista, el álbum y los títulos de la colección de Navidad. Los créditos de terceros se conservan con sus respectivas licencias.
+
+## Herramientas y materiales
 
 | Componente | Uso y procedencia |
 | --- | --- |
@@ -9,9 +21,3 @@ Invierno es un proyecto personal de [nelsonjhongp](https://github.com/nelsonjhon
 | [Wood049 de ambientCG](https://ambientcg.com/view?id=Wood049) | Textura de madera publicada bajo [CC0](https://docs.ambientcg.com/license/). |
 | Sonido | El registro de desarrollo identifica pasos y efectos del vinilo preparados con Sound. La caricia de la demo utiliza un chirrido sintetizado para el proyecto. |
 | Modelos y texturas | La [bitácora](docs/CREACION.md) documenta la creación de los personajes y materiales. Los estudios del visor se incluyen para las pruebas de geometría. |
-
-La web y las descargas de Navidad incluyen la selección autorizada de canciones, portadas, cuadros y efectos. Los créditos musicales aparecen en el tocadiscos. Las fotografías personales quedan fuera. La preparación de una biblioteca local no concede permiso para redistribuirla.
-
-## Alcance de la publicación
-
-El titular del proyecto ha confirmado los permisos para publicar Navidad, sus fuentes y el portable. Esta publicación no concede una licencia general de reutilización de los materiales. Para proponer una adaptación, contacta con el autor por GitHub.

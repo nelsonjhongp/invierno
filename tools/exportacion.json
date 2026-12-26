@@ -2,6 +2,8 @@
   "sources": [
     ".gitignore",
     "AVISOS.md",
+    "LICENSE",
+    "tools/portada.html",
     "CHANGELOG.md",
     "README.md",
     "ROADMAP.md",

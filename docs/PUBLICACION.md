@@ -11,7 +11,7 @@
 
 ## Navidad con música
 
-En el equipo con la biblioteca autorizada, ejecuta `npm run navidad`. Si falla la verificación, detén la entrega y revisa los cambios. El paquete en `dist/navidad/` incluye el HTML y el EXE. Publica únicamente ese HTML como `index.html` en Pages. Conserva los datos personales y las fuentes de la biblioteca fuera de la rama principal.
+En el equipo con la biblioteca autorizada, ejecuta `npm run navidad`. Si falla la verificación, detén la entrega y revisa los cambios. El paquete en `dist/navidad/` incluye el HTML y el EXE. Para Pages publica únicamente `dist/pages/index.html` y `dist/pages/portada.jpg` junto con `.nojekyll`. La cabecera social está en `tools/portada.html` y usa la captura real de la fachada. Conserva los datos personales y las fuentes de la biblioteca fuera de la rama principal.
 
 ## Preparar la demo básica
 

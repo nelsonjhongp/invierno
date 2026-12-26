@@ -9,7 +9,7 @@ const digest = data => createHash('sha256').update(data).digest('hex')
 
 function read(file) {
   const parts = file.split('/')
-  if (!/^(src|assets|tools|tests|experiments|content|docs|windows)\/|^(AVISOS\.md|README\.md|CHANGELOG\.md|ROADMAP\.md|package(-lock)?\.json|\.gitignore)$/.test(file) ||
+  if (!/^(src|assets|tools|tests|experiments|content|docs|windows)\/|^(LICENSE|AVISOS\.md|README\.md|CHANGELOG\.md|ROADMAP\.md|package(-lock)?\.json|\.gitignore)$/.test(file) ||
       parts.some(p => !p || p === '..' || p === '.' || p === 'private' || /[:\\]/.test(p))) {
     throw Error('Ruta fuera de la selección permitida: ' + file)
   }

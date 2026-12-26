@@ -1,63 +1,35 @@
 # Invierno
 
-Un paseo en primera persona por un bosque nevado. Sigue el sendero hasta la luz de la cabaña, deja que se cierre la puerta y escucha cómo cambia el sonido. Dentro hay un álbum, dos compañeros y una carta de Navidad.
+[![La cabaña entre los abetos, captura del juego](docs/media/Fachada.jpg)](https://nelsonjhongp.github.io/invierno/)
 
-**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Descargar para Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno-1.1.0-rc.5-navidad-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.html)
+**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno-1.1.0-rc.5-navidad-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.html)
 
-Para jugar, usa un ordenador con teclado, ratón y WebGL 2. El HTML pesa 104 MB y puede tardar en abrir la primera vez. Pulsa **Comenzar**, avanza con **WASD** e interactúa con **E**.
+Sigue el sendero hasta la cabaña. Antes de abrir la puerta ya se oye el tocadiscos. Dentro te esperan Mei Mei, Meowl y una carta de Navidad.
 
-![Sendero hacia la cabaña, captura real en Chrome](docs/media/sendero.jpg)
+## Elige cómo jugar
 
-[Ediciones y versiones](docs/EDICIONES.md) · [Cómo se hizo](docs/CREACION.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Personalización](docs/ASSETS.md) · [Estado](docs/ESTADO.md)
+La edición de Navidad es gratuita. Las cuatro opciones incluyen los 10 vinilos, las 16 canciones y los mismos sonidos y cuadros.
 
-[Descargas en GitHub Releases](https://github.com/nelsonjhongp/invierno/releases) · [Guía de publicación](docs/PUBLICACION.md) · [Autoría y avisos](AVISOS.md)
-
-## De dónde salió la idea
-
-Invierno nació como un regalo de Navidad. La idea era que, antes de leer una carta, pudieras caminar hasta la casa donde te estaba esperando. Por eso primero ves una ventana entre los abetos, luego oyes el disco al otro lado de la puerta y, una vez dentro, puedes quedarte el tiempo que quieras.
-
-El proyecto fue creciendo a partir de pequeños gestos. Un personaje levanta la pata para saludar. El otro se mueve al lado del tocadiscos. Puedes apagar la lámpara, sentarte a mirar la nieve o abrir el álbum para descubrir qué pasó la primera Nochebuena.
-
-## Jugar sin instalar el proyecto
-
-Si tienes el ZIP portable, extráelo y abre **Invierno.html** en Chrome o **Invierno.exe** en Windows x64. El HTML funciona sin red y sin servidor. El EXE usa .NET Framework 4.8 y WebView2 Runtime y guarda ajustes en el equipo. La web, el EXE y el HTML incluyen los mismos 10 vinilos, 16 canciones, tres cuadros y sonidos de Mei Mei y Meowl.
-
-## La experiencia recomendada
-
-**Navidad con música** es la versión para la que se pensó el paseo. La canción se oye a través de la puerta y cambia al entrar. En la sala puedes elegir vinilos, darles la vuelta y descubrir cómo saludan Mei Mei y Meowl.
-
-Este repositorio documenta un proyecto personal. Incluye el código, el entorno y el álbum navideño. Para recompilar con canciones, portadas y grabaciones de los personajes se necesita una [biblioteca local](docs/EDICIONES.md). Con la biblioteca preparada, ejecuta `npm ci` y `npm run dev:local` para jugar en [localhost:5174](http://127.0.0.1:5174). Para llevarte el juego a otro equipo usa `npm run build:local` y abre el HTML generado en la carpeta de datos.
-
-## Probar el juego sin biblioteca
-
-Con Node.js 24 y Chrome instalados, ejecuta desde la raíz
-
-```sh
-npm ci
-npm run build
-```
-
-Abre `dist/Invierno.html` en Chrome. El juego incluye los modelos, las imágenes y el sonido en un solo archivo. La instalación inicial de dependencias puede necesitar conexión. Para trabajar con recarga automática usa `npm run dev` y abre [el servidor local](http://127.0.0.1:5173).
-
-En Windows x64, `npm run windows` crea `dist/Invierno.exe`. El equipo necesita .NET Framework 4.8 y WebView2 Runtime. La primera compilación descarga el SDK de WebView2 y verifica su integridad.
-
-| El porche | La sala |
+| Opción | Cómo empezar |
 | --- | --- |
-| ![Fachada iluminada](docs/media/Fachada.jpg) | ![Mei Mei y Meowl junto al fuego](docs/media/Juntos.jpg) |
+| Navegador | Usa un ordenador con teclado, ratón y WebGL 2. La primera carga puede tardar porque el HTML pesa 104 MB. |
+| Windows | Abre el EXE en Windows x64 con .NET Framework 4.8 y WebView2 Runtime. |
+| HTML | Guarda el archivo y ábrelo en Chrome sin conexión. |
+| Portable | Extrae el ZIP y elige el EXE o el HTML. Incluye instrucciones y avisos de terceros. |
 
-Todas las imágenes de esta página son capturas del juego en Chrome.
+[Versiones y descargas](https://github.com/nelsonjhongp/invierno/releases) · [Uso y créditos](AVISOS.md) · [Cómo se hizo](docs/CREACION.md)
 
-## Dos ediciones, un solo proyecto
+## Una noche en la cabaña
 
-La compilación básica desde las fuentes incluye el ambiente. Para jugar con toda la música, abre la web o descarga la edición de Navidad. Si tienes una biblioteca local preparada, puedes jugar el mismo paseo con los vinilos y los sonidos de los personajes sin cambiar el álbum navideño. Las imágenes de los marcos se pueden activar aparte. La edición personal añade sus propios recuerdos, carta y láminas.
+| El camino | Junto al fuego |
+| --- | --- |
+| ![Sendero nevado](docs/media/sendero.jpg) | ![Mei Mei y Meowl](docs/media/Juntos.jpg) |
 
-| Para jugar | Desarrollo | Compilar para Windows |
-| --- | --- | --- |
-| Navidad | `npm run dev` | `npm run windows` |
-| Navidad con audio local | `npm run dev:local` | `npm run windows:local` |
-| Personal | `npm run dev:personal` | `npm run windows:personal` |
+Elige un disco, dale la vuelta y escucha cómo cambia la música al salir al porche. Puedes avivar el fuego, saludar a los personajes o sentarte a mirar la nieve. Las cinco fotos del álbum cuentan la historia de la primera Nochebuena en la cabaña.
 
-Las variantes locales requieren una [carpeta externa de datos](docs/EDICIONES.md). Sus compilaciones incluyen los recursos personales que seleccionaste. Consérvalas en privado.
+![Álbum abierto sobre la mesa](docs/media/libro.jpg)
+
+*Capturas reales del juego en Chrome.*
 
 ## Controles
 
@@ -72,22 +44,63 @@ Las variantes locales requieren una [carpeta externa de datos](docs/EDICIONES.md
 | Volver de una vista | Q o Esc |
 | Pausar y abrir ajustes | P y después A |
 
-## Del boceto al personaje
+## De dónde salió la idea
+
+Invierno nació como un regalo de Navidad. La idea era que, antes de leer una carta, pudieras caminar hasta la casa donde te estaba esperando. Por eso primero ves una ventana entre los abetos, luego oyes el disco al otro lado de la puerta y, una vez dentro, puedes quedarte el tiempo que quieras.
+
+El proyecto fue creciendo a partir de pequeños gestos. Un personaje levanta la pata para saludar. El otro se mueve al lado del tocadiscos. Puedes apagar la lámpara, sentarte a mirar la nieve o abrir el álbum para descubrir qué pasó la primera Nochebuena.
+
+## Cómo se hizo
+
+La escena combina geometría creada con JavaScript y Three.js con dos personajes trabajados en Blender y exportados a GLB. La luz cambia de una niebla fría en el exterior a los tonos cálidos del hogar. Los shaders de Penumbra conservan la resolución del lienzo y agrupan los tonos oscuros. Web Audio sitúa el tocadiscos en la sala y filtra el sonido al cerrar la puerta.
+
+El álbum combina HTML y CSS con un objeto 3D sobre la mesa. El mismo estampado aparece en ambas tapas.
+
+<details>
+<summary>Del boceto al personaje · Ver pruebas del visor 3D</summary>
 
 ![Meowl con material de arcilla, visto desde cuatro ángulos](docs/media/meowl-arcilla.jpg)
 ![La misma prueba con el color y la textura de Meowl](docs/media/meowl-color.jpg)
 
 Estas son capturas del visor de desarrollo en Chrome. En la primera prueba se ve si las alas dejan espacio para las patas. En la segunda se comprueba cómo se unen las plumas de la espalda y el pelaje de la cara. En [Cómo se hizo Invierno](docs/CREACION.md) se pueden comparar también las cuatro versiones del hocico y las almohadillas de Mei Mei.
 
-## Cómo se construyó
+</details>
 
-La escena combina geometría creada con JavaScript y Three.js con dos personajes trabajados en Blender y exportados a GLB. La luz cambia de una niebla fría en el exterior a los tonos cálidos del hogar. Los shaders de Penumbra conservan la resolución del lienzo y agrupan los tonos oscuros. Web Audio sitúa el tocadiscos en la sala y filtra el sonido al cerrar la puerta.
+## Guía del repositorio
 
-El álbum usa HTML y CSS sobre la escena 3D. Su tapa comparte el estampado con el objeto de la mesa. Cinco fotografías de la cabaña y sus habitantes cuentan una pequeña historia de Nochebuena. La carta dentro del regalo guarda el desenlace. Puedes [cambiar los textos y los sonidos](docs/ASSETS.md).
+| Carpeta | Qué encontrarás |
+| --- | --- |
+| [src](src) | Escena, interacción, interfaz y sonido. Consulta la [arquitectura](docs/ARCHITECTURE.md). |
+| [content](content) y [assets](assets) | Textos, imágenes, modelos y sonidos de la edición base. [Personalización](docs/ASSETS.md). |
+| [tools](tools) y [windows](windows) | Compilación web, empaquetado y aplicación de escritorio. |
+| [tests](tests) | Pruebas del recorrido, las interacciones y los modelos. |
+| [docs](docs) | [Ediciones](docs/EDICIONES.md), [estado](docs/ESTADO.md), [privacidad](docs/PRIVACIDAD.md) y [publicación](docs/PUBLICACION.md). |
 
-![Álbum abierto sobre la mesa](docs/media/libro.jpg)
+## Probar el juego sin biblioteca
 
-## Desarrollo
+Con Node.js 24 y Chrome instalados, ejecuta desde la raíz
+
+```sh
+npm ci
+npm run build
+```
+
+Abre `dist/Invierno.html` en Chrome. El juego incluye los modelos, las imágenes y el sonido en un solo archivo. La instalación inicial de dependencias puede necesitar conexión. Para trabajar con recarga automática usa `npm run dev` y abre [el servidor local](http://127.0.0.1:5173).
+
+En Windows x64, `npm run windows` crea `dist/Invierno.exe`. El equipo necesita .NET Framework 4.8 y WebView2 Runtime. La primera compilación descarga el SDK de WebView2 y verifica su integridad.
+
+La compilación base incluye sonido ambiental. La colección de Navidad se prepara desde una biblioteca separada. Para jugar con música usa la web o las descargas de arriba.
+
+<details>
+<summary>Comandos de desarrollo y variantes locales</summary>
+
+| Para jugar | Desarrollo | Compilar para Windows |
+| --- | --- | --- |
+| Navidad | `npm run dev` | `npm run windows` |
+| Navidad con audio local | `npm run dev:local` | `npm run windows:local` |
+| Personal | `npm run dev:personal` | `npm run windows:personal` |
+
+Las variantes locales requieren una [carpeta externa de datos](docs/EDICIONES.md). Sus compilaciones incluyen los recursos personales que seleccionaste. Consérvalas en privado.
 
 | Comando | Qué comprueba o genera |
 | --- | --- |
@@ -104,4 +117,8 @@ El álbum usa HTML y CSS sobre la escena 3D. Su tapa comparte el estampado con e
 | `npm run check:privacy` | Valida la selección de archivos para exportar |
 | `npm run export:source` | Crea una carpeta nueva de fuentes sin historial dentro de `dist/` |
 
-Consulta los [avisos de autoría](AVISOS.md) y la [guía de privacidad](docs/PRIVACIDAD.md) antes de compartir una copia personalizada.
+</details>
+
+## Uso y créditos
+
+Puedes jugar gratis y compartir el enlace. La [licencia MIT](LICENSE) se aplica únicamente al código original. La música, el arte, la narrativa y los componentes de terceros tienen condiciones independientes. Consulta [Uso y créditos](AVISOS.md).

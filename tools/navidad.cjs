@@ -13,3 +13,12 @@ fs.mkdirSync(output.output,{recursive:true})
 assert.ok(!fs.lstatSync(output.output).isSymbolicLink())
 fs.writeFileSync(output.html,bytes)
 console.log('Navidad verificada', output.html)
+
+// Los metadatos sociales solo se añaden a Pages. Conserva intacto el portable.
+const html = bytes.toString('utf8')
+const tags = fs.readFileSync('tools/portada.html','utf8').replaceAll('\r\n','\n')
+assert.ok(html.includes('</title>'))
+fs.mkdirSync('dist/pages',{recursive:true})
+assert.ok(!fs.lstatSync('dist/pages').isSymbolicLink())
+fs.copyFileSync('docs/media/Fachada.jpg','dist/pages/portada.jpg')
+fs.writeFileSync('dist/pages/index.html',html.replace('</title>', '</title>\n' + tags))
