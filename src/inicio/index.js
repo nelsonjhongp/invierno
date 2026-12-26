@@ -1,3 +1,4 @@
+import {tr,idioma} from '../idioma.js'
 import {camara} from './camara.js'
 import {preparar} from './preparar.js'
 import css from './inicio.css'
@@ -22,13 +23,15 @@ export function refugio(env){
  titulo.querySelector('span').setAttribute('role','status')
  document.body.append(titulo)
  button.classList.add('comenzar')
- button.textContent='Comenzar'
+ button.textContent=tr('Comenzar')
+ const selector=idioma()
  const carga=preparar(env)
  let fin=false
  return {
   ...carga,
   comenzar(){
    if(!carga.comenzar())return false
+   selector.remove()
    button.classList.remove('comenzar')
    return true
   },

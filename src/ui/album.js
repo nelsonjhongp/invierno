@@ -1,3 +1,4 @@
+import {tr} from '../idioma.js'
 import {encuadernar,pasarHoja,estilos} from './encuadernacion.js'
 import styles from './album.css'
 
@@ -34,7 +35,7 @@ export function createReader(panel,content,keys,send,data,estilo){
    source=b
    viewer=document.createElement('div')
    viewer.className='viewer'
-   const close=button('Volver al libro','×',dismiss)
+   const close=button(tr('Volver al libro'),'×',dismiss)
    const video=data.videos[name]
    const media=document.createElement(video?'video':'img')
    media.setAttribute('aria-label',data.photos[name])
@@ -53,7 +54,7 @@ export function createReader(panel,content,keys,send,data,estilo){
  function item(name){
    if(data.images[name]){
      const clip=data.videos[name]
-     const b=button((clip?'Reproducir vídeo · ':'Ampliar · ')+data.photos[name],'',()=>enlarge(name,b))
+     const b=button((clip?tr('Reproducir vídeo · '):tr('Ampliar · '))+data.photos[name],'',()=>enlarge(name,b))
      b.className='print '+name+(clip?' clip':'')
      const img=new Image()
      img.alt=data.photos[name]
@@ -99,14 +100,14 @@ export function createReader(panel,content,keys,send,data,estilo){
      const axis=matchMedia('(max-aspect-ratio: 4/5)').matches?'X':'Y'
      old.animate([{transform:'none'},{transform:'rotate'+axis+'('+(axis==='X'?d:-d)*96+'deg)',filter:'brightness(.65)'}],{duration:340,easing:'ease-in'}).onfinish=()=>old.remove()
    }
-   const prev=button('Página anterior','‹',()=>send('KeyA'))
-   const next=button('Página siguiente','›',()=>send('KeyD'))
+   const prev=button(tr('Página anterior'),'‹',()=>send('KeyA'))
+   const next=button(tr('Página siguiente'),'›',()=>send('KeyD'))
    prev.disabled=index===0
    next.disabled=index===last
    const count=document.createElement('span')
    count.setAttribute('aria-live','polite')
    count.textContent=(index+1)+' / '+data.pages.length
-   keys.replaceChildren(prev,count,next,button('Cerrar libro',panel.classList.contains('cabin')?'×':'Cerrar · E',()=>send('KeyE')))
+   keys.replaceChildren(prev,count,next,button(tr('Cerrar libro'),panel.classList.contains('cabin')?'×':tr('Cerrar · E'),()=>send('KeyE')))
    if(acabado!=='original')libro.configurar(spread,index,last,acabado)
    const active=(d<0&&!prev.disabled)||next.disabled?prev:next
    active.focus({preventScroll:true})
@@ -116,7 +117,7 @@ export function createReader(panel,content,keys,send,data,estilo){
    document.exitPointerLock?.()
    panel.classList.add('reading')
    panel.setAttribute('role','dialog')
-   panel.setAttribute('aria-label',mode==='book'?'Álbum':'Carta')
+   panel.setAttribute('aria-label',mode==='book'?tr('Álbum'):tr('Carta'))
    content.className='reader'
    // La carta comparte el panel con el álbum. Solo el lector original
    // vuelve al primer pliego cada vez que se abre.
@@ -135,7 +136,7 @@ export function createReader(panel,content,keys,send,data,estilo){
      note.append(p)
    }
    content.replaceChildren(note)
-   keys.replaceChildren(button('Guardar carta',panel.classList.contains('cabin')?'Guardar · Esc':'Guardar · E',()=>send('KeyE')))
+   keys.replaceChildren(button(tr('Guardar carta'),panel.classList.contains('cabin')?tr('Guardar · Esc'):tr('Guardar · E'),()=>send('KeyE')))
    note.focus({preventScroll:true})
  }
  let touch

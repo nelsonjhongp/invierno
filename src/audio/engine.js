@@ -1,3 +1,4 @@
+import {discos} from './discos.js'
 import {bytesMP3} from './carga.js'
 import {binaural} from './binaural.js'
 import {createFootsteps} from './footsteps.js'
@@ -27,19 +28,9 @@ export function createSound(ctx,tracks,{alcance=33,acustica}={}){
   }
   const loops={song:channel(!!acustica),wind:channel(),fire:channel()}
   const espacio=acustica?acustica(ctx,loops.song,master):binaural(ctx,loops.song.filter,master)
-  const vinyl=turntable(ctx,buffers,loops.song.gain)
-  // Conservar decodificado únicamente el álbum que está en el plato.
-  async function prepareRecord(songs){
-    const decoded=[]
-    for(const s of songs){
-      if(buffers[s.id]){decoded.push(buffers[s.id]);continue}
-      const bytes=s.data?bytesMP3(s.data).buffer:await window.inviernoWeb?.pista(s)
-      if(!bytes)throw Error('Falta el audio del vinilo')
-      decoded.push(await ctx.decodeAudioData(bytes))
-    }
-    for(const id of Object.keys(buffers))if(id.startsWith('vinilo-'))delete buffers[id]
-    songs.forEach((s,i)=>buffers[s.id]=decoded[i])
-  }
+  const biblioteca=discos(ctx,buffers)
+  const vinyl=turntable(ctx,buffers,loops.song.gain,biblioteca)
+  const prepareRecord=biblioteca.preparar
   const ready=Promise.all(Object.entries(tracks).map(async ([name,data])=>{
     const bytes=typeof data==='string'?bytesMP3(data):data
     const buffer=buffers[name]=await ctx.decodeAudioData(bytes.buffer)

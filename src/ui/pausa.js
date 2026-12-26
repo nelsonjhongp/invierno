@@ -1,3 +1,4 @@
+import {tr} from '../idioma.js'
 import css from './pausa.css'
 
 const defaults={volume:100,sensitivity:100,scale:100}
@@ -20,38 +21,38 @@ export function menuPausa(values,resume,apply){
  panel.setAttribute('aria-labelledby','pausa-titulo')
  const action=(id,key,text)=>`<button class="${id}"><kbd>${key}</kbd> ${text}</button>`
  const range=(key,title,min,max)=>`<label><span>${title}</span><input name="${key}" type="range" min="${min}" max="${max}" step="5"><output></output></label>`
- const back=action('volver','Esc','Volver')
+ const back=action('volver','Esc',tr('Volver'))
  panel.innerHTML=`
  <section data-view="inicio">
-  <h2 id="pausa-titulo">En pausa</h2>
-  <nav>${action('seguir','Esc','Continuar')}${action('ajustes','A','Ajustes')}${action('controles','C','Controles')}</nav>
+  <h2 id="pausa-titulo">${tr('En pausa')}</h2>
+  <nav>${action('seguir','P',tr('Continuar'))}${action('ajustes','A',tr('Ajustes'))}${action('controles','C',tr('Controles'))}</nav>
  </section>
  <section data-view="ajustes" hidden>
-  <h2 id="titulo-ajustes">Ajustes</h2>
+  <h2 id="titulo-ajustes">${tr('Ajustes')}</h2>
   <div class="lista">
-   ${range('volume','Volumen',0,100)}
-   ${range('sensitivity','Sensibilidad del ratón',25,200)}
-   ${range('scale','Resolución 3D',65,100)}
-   <button class="pantalla">Pantalla completa <span></span></button>
+   ${range('volume',tr('Volumen'),0,100)}
+   ${range('sensitivity',tr('Sensibilidad del ratón'),25,200)}
+   ${range('scale',tr('Resolución 3D'),65,100)}
+   <button class="pantalla">${tr('Pantalla completa')} <span></span></button>
   </div>
-  <nav><span><kbd>↑ ↓</kbd> Elegir</span><span><kbd>← →</kbd> Ajustar</span>${action('restaurar','R','Restablecer')}${back}</nav>
+  <nav><span><kbd>↑ ↓</kbd> ${tr('Elegir')}</span><span><kbd>← →</kbd> ${tr('Ajustar')}</span>${action('restaurar','R',tr('Restablecer'))}${back}</nav>
  </section>
  <section data-view="controles" hidden>
-  <h2 id="titulo-controles">Controles</h2>
-  <dl>${[['W A S D','Caminar'],['Mayús','Correr'],['Ratón','Mirar'],['E','Interactuar'],['R','Acariciar o cambiar de pista'],['Q / Esc','Volver'],['P','Pausar o continuar']].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl>
+  <h2 id="titulo-controles">${tr('Controles')}</h2>
+  <dl>${[['W A S D',tr('Caminar')],[tr('Mayús'),tr('Correr')],[tr('Ratón'),tr('Mirar')],['E',tr('Interactuar')],['R',tr('Acariciar o cambiar de pista')],['Q / Esc',tr('Volver')],['P',tr('Pausar o continuar')]].map(([k,v])=>`<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl>
   <nav>${back}</nav>
  </section>`
  document.body.append(panel)
  const inputs=panel.querySelectorAll('input')
  const full=panel.querySelector('.pantalla')
- const status=()=>full.querySelector('span').textContent=document.fullscreenElement?'Activada':'Desactivada'
+ const status=()=>full.querySelector('span').textContent=document.fullscreenElement?tr('Activada'):tr('Desactivada')
  full.hidden=!document.fullscreenEnabled
  document.addEventListener('fullscreenchange',status)
  full.onclick=async()=>{
   try{
    if(document.fullscreenElement)await document.exitFullscreen()
    else await document.documentElement.requestFullscreen()
-  }catch{full.querySelector('span').textContent='No disponible'}
+  }catch{full.querySelector('span').textContent=tr('No disponible')}
  }
  function sync(){
   for(const input of inputs){
@@ -79,7 +80,7 @@ export function menuPausa(values,resume,apply){
   const focus=name==='inicio'&&last&&last!=='inicio'?panel.querySelector('.'+last):items()[0]
   focus.focus({preventScroll:true})
  }
- const backStep=()=>panel.dataset.view==='inicio'?resume():view('inicio')
+ const backStep=()=>panel.dataset.view!=='inicio'&&view('inicio')
  for(const name of ['ajustes','controles'])panel.querySelector('.'+name).onclick=()=>view(name)
  for(const b of panel.querySelectorAll('.volver'))b.onclick=backStep
  panel.oncancel=e=>{e.preventDefault();backStep()}

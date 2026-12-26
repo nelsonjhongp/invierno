@@ -1,0 +1,72 @@
+INVIERNO  /  Guía de bolsillo                              ES
+─────────────────────────────────────────────────────────────
+1   Antes de entrar
+
+Extrae el ZIP. Elige una de las dos versiones completas.
+• Invierno.html se abre en Chrome con WebGL 2.
+• Invierno.exe usa Windows x64, .NET Framework 4.8 y WebView2.
+Ambas incluyen 10 vinilos y 16 pistas. Funcionan sin conexión.
+Si falta WebView2, usa el HTML. No necesitas un servidor local.
+
+En la portada, English cambia el idioma y vuelve a cargar el juego.
+El navegador guarda el idioma y los ajustes si permites datos locales.
+En Windows el perfil se encuentra en %LOCALAPPDATA%\InviernoBase.
+
+2   Del sendero al salón
+
+Clic                Empezar o recuperar el ratón
+Espacio             Saltar la introducción
+W A S D / ratón     Caminar y mirar
+Mayús               Correr
+E                   Interactuar con el objeto señalado
+R                   Acariciar o pasar a la siguiente pista
+Q / Esc             Volver o cerrar la vista actual
+Esc                 Pausar durante el paseo
+P                   Pausar o continuar
+A / C en pausa      Ajustes o controles
+Esc en un submenú   Volver a la pausa
+R en ajustes        Restablecer volumen, sensibilidad y resolución
+
+3   En la cabaña
+
+Apunta a las fundas y pulsa E. Elige un disco con A y D, cambia
+de pista con ↑ y ↓, gira la funda con R y confirma con E.
+Esc cancela una carga pendiente. En el tocadiscos, E pausa o
+reanuda la música. El disco de entrada se repite.
+En el álbum usa A y D, las flechas o arrastra las páginas.
+Puedes ampliar las fotos. El regalo guarda una carta.
+
+4   Si algo se interrumpe
+
+Si sueltas el ratón con Esc, pulsa Continuar. Si aparece el aviso
+de captura, haz clic dentro del juego. Para mejorar la fluidez,
+prueba una resolución 3D menor en Ajustes. En la web, si falla
+un disco, comprueba la conexión y pulsa E para reintentar.
+El portable incluye todos los archivos de audio.
+
+INVIERNO  /  Pocket guide                                  EN
+─────────────────────────────────────────────────────────────
+Extract the ZIP. Open Invierno.html in Chrome with WebGL 2 or
+Invierno.exe on Windows x64 with .NET Framework 4.8 and WebView2.
+Both work offline and include all 16 tracks on 10 records.
+Choose English on the title screen. The game reloads and saves
+your preference if local storage is enabled.
+
+Click to start. Space skips the introduction. Use WASD to walk,
+the mouse to look and Shift to run. E interacts. R pets a friend
+or skips a track. Q or Esc leaves a view. Esc pauses the walk.
+Choose Resume or press P to continue. Click inside the game if
+asked to regain mouse control. In pause, A opens settings and C
+opens controls. R resets settings. Try a lower 3D resolution if
+the scene runs slowly.
+
+Point at the sleeves and press E. A/D selects a record, ↑/↓
+chooses a track and R flips the cover. E plays, Esc cancels a
+pending selection. Point at the player and press E to pause or
+resume music. On the web, check your connection and retry with E.
+In the album use A/D, arrow keys or drag a page. Click a photo
+to enlarge it. Find the letter inside the gift.
+
+Licencias / Notices    Licencias.txt
+Galería / Gallery      https://nelsonjhongp.github.io/invierno/galeria/
+Código / Source        https://github.com/nelsonjhongp/invierno

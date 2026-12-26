@@ -1,4 +1,4 @@
-export function turntable(ctx,buffers,output){
+export function turntable(ctx,buffers,output,biblioteca){
   let record,envelope,offset=0,started=0,paused=false,current='song',queue=['song']
   let automatic=0,finished=false
   function mechanism(id,level){
@@ -13,11 +13,13 @@ export function turntable(ctx,buffers,output){
     const duration=buffers[current]?.duration||0
     const elapsed=record?ctx.currentTime-started:offset
     const seconds=record?.loop?elapsed%duration:Math.min(duration,elapsed)
-    const total=queue.reduce((n,id)=>n+(buffers[id]?.duration||0),0)
-    const before=queue.slice(0,queue.indexOf(current)).reduce((n,id)=>n+(buffers[id]?.duration||0),0)
+    const total=queue.reduce((n,id)=>n+biblioteca.duracion(id),0)
+    const before=queue.slice(0,queue.indexOf(current)).reduce((n,id)=>n+biblioteca.duracion(id),0)
     return {seconds,duration,fraction:total?(before+seconds)/total:0,automatic,finished}
   }
+  let token=0
   function pauseRecord(){
+    token++
     if(!record)return
     offset=(ctx.currentTime-started)%record.buffer.duration
     const now=ctx.currentTime
@@ -29,13 +31,25 @@ export function turntable(ctx,buffers,output){
     mechanism('stopDeck',.21)
   }
   function resumeRecord(name=current,restart=false,order){
-    if(!buffers[name])return
+    const solicitud=++token
+    if(!buffers[name]){
+      biblioteca.cargar(name).then(()=>{
+        if(token===solicitud)resumeRecord(name,restart,order)
+      },()=>{
+        if(token!==solicitud||record)return
+        paused=true
+        current=name
+        offset=0
+      })
+      return
+    }
     if(paused||restart)mechanism('needle',.85)
     finished=false
     if(order)queue=order
     record?.stop()
     if(restart)offset=0
     current=name
+    biblioteca.reproducir(name,queue[queue.indexOf(name)+1])
     const source=record=ctx.createBufferSource()
     source.buffer=buffers[name]
     source.loop=name==='song'

@@ -1,5 +1,7 @@
 # Cómo se hizo Invierno
 
+[Explorar la galería interactiva](https://nelsonjhongp.github.io/invierno/galeria/) · [Volver al juego](https://nelsonjhongp.github.io/invierno/)
+
 ## Una carta al final del paseo
 
 Invierno empezó con una pregunta. ¿Cómo sería entrar en una postal de Navidad y encontrar una carta bajo el árbol? La respuesta fue construir primero el camino. La ventana encendida, la música y el calor de la sala debían bastar para invitar a entrar. El álbum y el regalo se pueden abrir en cualquier orden.

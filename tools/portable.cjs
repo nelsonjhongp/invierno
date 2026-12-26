@@ -20,9 +20,12 @@ const notes = [
   'El juego guarda ajustes locales. La aplicación usa un perfil en %LOCALAPPDATA%.',
   'Consulta Licencias.txt para los avisos de terceros.'
 ]
+if(christmas)notes.splice(2,notes.length,'',fs.readFileSync('docs/MANUAL.txt','utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n'))
 fs.writeFileSync(path.join(out,'LEEME.txt'),notes.join('\r\n')+'\r\n')
 const label = christmas ? 'navidad' : edition.local ? 'PRIVADO-' + edition.mode : 'demo'
 const file = 'Invierno-' + version + '-' + label + '-portable.zip'
 const entries = [path.basename(edition.exe),'Invierno.html','LEEME.txt','Licencias.txt']
+fs.copyFileSync('LICENSE',path.join(out,'MIT.txt'))
+entries.push('MIT.txt')
 execFileSync('tar.exe',['-a','-cf',file,...entries],{cwd:out})
 console.log(path.join(out,file))

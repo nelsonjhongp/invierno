@@ -1,5 +1,7 @@
+import {traducir} from '../idioma.js'
 import {portada} from '../objetos/tapa.js'
-import texto from '../../content/tapa.json'
+import textoBase from '../../content/tapa.json'
+const texto=traducir('tapa',textoBase)
 import estilos from './encuadernacion.css'
 const reducido=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 

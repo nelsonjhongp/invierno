@@ -1,3 +1,4 @@
+import {tr} from '../idioma.js'
 import {Raycaster,Vector2,Vector3} from 'three'
 
 export function createEntrance(door,play){
@@ -28,7 +29,7 @@ export function createEntrance(door,play){
     if(waiting||(open&&inSweep(x,z,direction*Math.PI/2,0)))return {blocked:true}
     action=true
     const anchor=new Vector3(width*.68,1.3,0).applyMatrix4(door.matrixWorld).project(cam)
-    return {label:open?'Cerrar':'Abrir',anchor,run:toggle}
+    return {label:open?tr('Cerrar'):tr('Abrir'),anchor,run:toggle}
   }
   // La distancia mínima se alcanza en la dirección del jugador o en un extremo del arco.
   function inSweep(x,z,from,to){

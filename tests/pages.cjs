@@ -17,7 +17,8 @@ for(const s of discos.flatMap(d=>d.songs)){
 assert.deepEqual(discos,datos(html))
 assert.ok(html.includes(juego.split(',collection=')[0]))
 assert.ok(html.includes(juego.split('document.currentScript.remove();\n')[1]))
-assert.equal(files.length,19)
+assert.equal(files.filter(x=>x.endsWith('.mp3')).length,15)
+assert.ok(files.includes('galeria/index.html'))
 let fallo = 'js'
 let pistas = 0
 const server = require('node:http').createServer((req,res)=>{

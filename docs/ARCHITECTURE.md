@@ -34,3 +34,11 @@ Invierno.exe --prueba usa un perfil de prueba y desactiva la red del navegador i
 ## Comprobación
 
 Las pruebas del recorrido instrumentan main.js al compilar una copia temporal en dist/qa/qa.html. Si cambia el nombre de una variable de escena, revisa también tests/ y los dos revisores de experiments/. El contenido de docs/ es documental. Las capturas de prueba se regeneran en dist/qa/ sin alterar el libro.
+
+## Entrada, idioma y reproducción en 1.1.0
+
+Esc vuelve una vista atrás o pausa el paseo. En la pausa principal se requiere P o Continuar. La pérdida de captura se escucha en main.js. Un rechazo del navegador muestra un botón para recuperar la cámara con un gesto nuevo.
+
+El selector de portada cambia `invierno.lang` y recarga el documento. El español es el idioma inicial. [El catálogo en inglés](../content/en.json) mantiene los mismos identificadores de fotos y el orden del álbum. Cada texto se elige antes de crear la vista.
+
+[El gestor de discos](../src/audio/discos.js) prepara la pista seleccionada, comparte solicitudes en curso y descarta las más antiguas conservando hasta tres pistas adicionales decodificadas. El tocadiscos anticipa la siguiente al empezar la actual. La descarga puede cancelarse antes de colocar el disco. La versión web conserva hasta 16 MB de audio comprimido reciente y verifica el SHA-256. La galería funciona por separado en `galeria/` y usa solo las capturas del inventario.

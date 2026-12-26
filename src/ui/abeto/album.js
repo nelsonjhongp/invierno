@@ -1,3 +1,4 @@
+import {tr} from '../../idioma.js'
 import {curvar,animar,prepararFondo,medirHoja} from './papel.js'
 import {regalo} from './regalo.js'
 import * as T from 'three'
@@ -25,9 +26,9 @@ export function album({scene,cam,web,finish}){
  const marco=document.createElement('main')
  marco.id='abeto'
  marco.hidden=true
- marco.innerHTML=`<button class="sobre" aria-label="Abrir la carta"><i></i><b>❄</b></button>
- <button class="guardar"><kbd>Esc</kbd> Guardar</button>
- <button class="cubierta" aria-label="Abrir el álbum"><canvas></canvas></button>
+ marco.innerHTML=`<button class="sobre" aria-label="${tr('Abrir la carta')}"><i></i><b>❄</b></button>
+ <button class="guardar"><kbd>Esc</kbd> ${tr('Guardar')}</button>
+ <button class="cubierta" aria-label="${tr('Abrir el álbum')}"><canvas></canvas></button>
  <div class="ayuda"></div>`
  document.body.append(marco)
  const find=s=>marco.querySelector(s),tapa=find('.cubierta'),canvas=find('canvas')
@@ -55,7 +56,7 @@ export function album({scene,cam,web,finish}){
   }
   document.body.dataset.fase=f
   find('.ayuda').getAnimations().forEach(a=>{a.cancel();a.play()})
-  find('.ayuda').textContent=f==='sobre'?'Toca el sello para abrir la carta':f==='tapa'?'Toca la portada para abrir':f==='leer'?'Toca o arrastra los bordes para pasar la hoja':''
+  find('.ayuda').textContent=f==='sobre'?tr('Toca el sello para abrir la carta'):f==='tapa'?tr('Toca la portada para abrir'):f==='leer'?tr('Toca o arrastra los bordes para pasar la hoja'):''
  }
  const obsequio=regalo({scene,cam,web,find,faseActual,reduced,sonidoHoja})
  function iniciar(kind,sound){
@@ -138,7 +139,7 @@ export function album({scene,cam,web,finish}){
    for(const d of [-1,1]){
    const borde=document.createElement('button')
    borde.className='borde '+(d===1?'avanzar':'volver')
-   borde.setAttribute('aria-label',d===1?'Avanzar una página':'Volver una página')
+   borde.setAttribute('aria-label',d===1?tr('Avanzar una página'):tr('Volver una página'))
    borde.disabled=d===1?i===1&&despues.disabled:i===0&&antes.disabled
    borde.onclick=e=>{if(!e.detail)pasar(d)}
    borde.onpointerdown=e=>{

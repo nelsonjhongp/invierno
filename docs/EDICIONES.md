@@ -45,6 +45,6 @@ El documento `content/private/lectura.json` reúne las claves de fotos, los plie
 
 ## Versiones
 
-Una versión identifica el código común. Usa una etiqueta como `v1.1.0-rc.2` para un candidato y reserva `v1.1.0` para una entrega aprobada. Aumenta el último número para correcciones, el segundo para nuevas funciones compatibles y el primero para cambios incompatibles. Mantén sincronizados `package.json`, el archivo de bloqueo y el historial de cambios.
+Una versión identifica el código común. La entrega estable se identifica con `v1.1.0`. Los candidatos anteriores conservan sus etiquetas con sufijo `-rc`. Aumenta el último número para correcciones, el segundo para nuevas funciones compatibles y el primero para cambios incompatibles. Mantén sincronizados `package.json`, el archivo de bloqueo y el historial de cambios.
 
 Para reproducir una entrega personal, guarda en privado el contenido externo junto a la versión del código y la huella de la compilación. Nunca uses una rama pública para guardar esos datos. La publicación inicial debe partir de una exportación revisada en un repositorio nuevo.

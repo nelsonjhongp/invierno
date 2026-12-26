@@ -1,5 +1,11 @@
 # Historial
 
+## 1.1.0
+
+- Esc mantiene la pausa y cancela la preparación de un disco. P y Continuar reanudan el juego.
+- Precarga de la pista seleccionada, caché limitada y preparación de la siguiente pista.
+- Inglés opcional, manual bilingüe, galería interactiva y pruebas de recuperación del ratón.
+
 ## 1.1.0-rc.7
 
 - Pages inicia con la primera pista, los efectos y todos los recursos visuales. Las otras quince pistas se descargan durante el juego.

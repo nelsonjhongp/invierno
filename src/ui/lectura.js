@@ -1,3 +1,4 @@
+import {tr,traducir} from '../idioma.js'
 import path from '../../assets/images/book/Sendero.jpg'
 import home from '../../assets/images/book/Fachada.jpg'
 import mei from '../../assets/images/book/Mei.jpg'
@@ -6,9 +7,11 @@ import room from '../../assets/images/book/Sala.jpg'
 import {paper,cloth} from '../objetos/maps.js'
 import {sleeve,sleeveCount} from '../objetos/vinilo.js'
 
-import book from '../../content/book.json'
+import bookBase from '../../content/book.json'
+const book=traducir('book',bookBase)
 import vinyls from '../../content/vinyls.json'
-import letter from '../../content/letter.json'
+import letterBase from '../../content/letter.json'
+const letter=traducir('letter',letterBase)
 import styles from './styles.css'
 import vinylStyles from './vinilos.css'
 import cabinStyles from './cabana.css'
@@ -37,9 +40,10 @@ export function interfaceLayer(readKey,reference=false,estilo){
    videos:{},pages:book.map(p=>[[p.image],[p.title,p.text]]),letter
  }
  const reader=createReader(panel,content,keys,readKey,data,estilo)
+ let solicitud,espera
  let mode='',selected=0,loading=false,track=0
  const items=typeof collection==='undefined'?[]:collection
- const albums=items.some(a=>a.id==='song')?[]:[{...vinyls.main,image:sleeve(2).image.toDataURL()}]
+ const albums=items.some(a=>a.id==='song')?[]:[{...vinyls.main,name:tr(vinyls.main.name),image:sleeve(2).image.toDataURL()}]
  for(const item of items)albums.push({...item,image:item.image||sleeve(albums.length%sleeveCount).image.toDataURL()})
  let face='front',deck
  const byId=new Map()
@@ -91,6 +95,7 @@ export function interfaceLayer(readKey,reference=false,estilo){
    notice.animate([{opacity:0},{opacity:1,offset:.14},{opacity:1,offset:.73},{opacity:0}],{duration:3100})
  }
  function draw(direction=0){
+   clearTimeout(espera)
    panel.hidden=!mode
    if(!mode){reader.clear();return}
    show('')
@@ -98,11 +103,22 @@ export function interfaceLayer(readKey,reference=false,estilo){
      title.textContent=''
      reader.open(mode)
    }else{
+     const pista=albums[selected].songs?.[track]
+     if(pista?.archivo)espera=setTimeout(()=>window.inviernoWeb?.prever(pista),350)
      renderCarousel(albums,selected,track,face,deck,!direction)
    }
  }
  function input(code,sound,place){
-   if(loading)return
+   if(loading){
+     if(code==='Escape'||code==='KeyQ'){
+       solicitud.abort()
+       loading=false
+       if(document.pointerLockElement)document.exitPointerLock()
+       draw()
+       clearTimeout(espera)
+     }
+     return
+   }
    if(mode!=='albums'&&reader.input(code,sound))return
    if(code==='Escape'||code==='KeyQ'||(mode!=='albums'&&code==='KeyE')){
      if(mode==='albums'&&face!=='front'){face='front';return draw(1)}
@@ -127,17 +143,24 @@ export function interfaceLayer(readKey,reference=false,estilo){
      // La captura del ratón requiere el gesto original, antes de decodificar.
      if(!document.pointerLockElement)document.body.requestPointerLock?.()?.catch(()=>{})
      loading=true
-     keys.textContent='Preparando el disco…'
-     sound.prepareRecord(songs).then(()=>{
+     clearTimeout(espera)
+     solicitud=new AbortController()
+     const {signal}=solicitud
+     const progreso=n=>{if(!signal.aborted)keys.textContent=tr('Preparando el disco… ')+n+' % · Esc'}
+     progreso(0)
+     sound.prepareRecord(songs,track,signal,progreso).then(()=>{
+       if(signal.aborted)return
        loading=false
        content.querySelector('.chosen').classList.add('playing')
-       keys.textContent='Colocando el disco…'
+       keys.textContent=tr('Colocando el disco…')
        place({id:songs[track].id,order:songs.map(s=>s.id),image:album.image})
      },()=>{
+       if(signal.aborted)return
        loading=false
        if(document.pointerLockElement)document.exitPointerLock()
        draw()
-       title.textContent='No se pudo abrir el disco. Pulsa E para reintentar.'
+       clearTimeout(espera)
+       title.textContent=tr('No se pudo abrir el disco. Pulsa E para reintentar.')
      })
      return
    }else if(mode==='albums'&&['ArrowUp','ArrowDown','KeyW','KeyS'].includes(code)){
@@ -153,7 +176,7 @@ export function interfaceLayer(readKey,reference=false,estilo){
    }else return
    draw()
  }
- return {panel,data,show,input,progress,announce,info:id=>byId.get(id),get count(){return albums.length},open(value,sound){
+ return {panel,data,show,input,progress,announce,get loading(){return loading},info:id=>byId.get(id),get count(){return albums.length},open(value,sound){
    if(value==='albums'){
      deck=sound
      face='front'

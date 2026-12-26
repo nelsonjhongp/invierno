@@ -20,4 +20,8 @@ El disco se decodifica pista por pista al seleccionarlo. Se conservan los búfer
 
 La portada cuenta bytes descomprimidos hasta el 80 %. El resto indica hitos de preparación de la escena, materiales y vistas previas. El botón se habilita al finalizar. Las descargas se validan con SHA-256. Un fallo permite reintentar sin reutilizar la respuesta de caché.
 
-La pista inicial y los efectos se mantienen integrados. Tras comenzar se anticipa una pista de baja prioridad salvo si el navegador solicita ahorrar datos. Al elegir un vinilo se descargan y decodifican las pistas necesarias para reproducir el álbum de forma continua. Los nombres incluyen una huella del contenido y el navegador gestiona la caché. El HTML y Windows se mantienen autónomos.
+La pista inicial y los efectos se mantienen integrados. Tras comenzar se anticipa una pista de baja prioridad salvo si el navegador solicita ahorrar datos. Tras 350 ms sobre una selección se anticipa esa pista. Confirmar requiere únicamente la pista elegida. Al reproducirla se prepara la siguiente. La primera espera del disco de cuatro pistas puede bajar de 18,09 a 4,09 MB para su primera canción. La latencia real depende de la red y la caché. Los nombres incluyen una huella del contenido y el navegador gestiona la caché. El HTML y Windows se mantienen autónomos.
+
+## Evaluación de Opus
+
+Se convirtieron en memoria las quince pistas diferidas con FFmpeg y libopus. MP3 a 128 kbps ocupó 63,59 MB, Opus a 96 kbps 48,83 MB y Opus a 128 kbps 65,14 MB. Se midió tamaño, sin prueba auditiva ciega. La distribución conserva los bytes MP3 originales para evitar una segunda codificación con pérdida. Estas pistas no forman parte de la descarga inicial.

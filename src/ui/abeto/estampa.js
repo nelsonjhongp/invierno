@@ -1,5 +1,7 @@
+import {traducir} from '../../idioma.js'
 import {cloth} from '../../objetos/maps.js'
-import texto from '../../../content/tapa.json'
+import textoBase from '../../../content/tapa.json'
+const texto=traducir('tapa',textoBase)
 export const telas=[
  ['Abeto','#30554e','#ebcf91'],['Burdeos','#863839','#f4d39c'],['Noche','#304361','#e6e0c7']
 ]

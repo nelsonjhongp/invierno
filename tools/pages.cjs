@@ -50,6 +50,15 @@ module.exports = function pages(html){
   fs.copyFileSync('dist/navidad/invierno.ico',dir+'/favicon.ico')
   // Lista cerrada para publicar solo los recursos de esta compilación.
   const files = ['index.html','portada.jpg','favicon.ico',juego.url,...pistas.slice(1).map(p=>p.archivo.url)]
+  fs.mkdirSync(dir+'/galeria/media',{recursive:true})
+  fs.copyFileSync('docs/galeria.html',dir+'/galeria/index.html')
+  files.push('galeria/index.html')
+  for(const name of Object.keys(require('./exportacion.json').media)){
+    if(!name.startsWith('docs/media/')||!name.endsWith('.jpg'))continue
+    const dest='galeria/'+name.slice(5)
+    fs.copyFileSync(name,dir+'/'+dest)
+    files.push(dest)
+  }
   fs.writeFileSync('dist/pages-files.json',JSON.stringify(files,null,2))
   console.log('Pages',juego.size,'bytes de juego y',pistas.length-1,'pistas diferidas')
 }

@@ -1,3 +1,7 @@
+# Invierno 1.1.0
+
+La web y las descargas incluyen 10 discos, 16 pistas, selector español/inglés y tres cuadros. El cambio de vinilo empieza por la pista elegida. La [galería](https://nelsonjhongp.github.io/invierno/galeria/) tiene su propia ruta y el [manual bilingüe](MANUAL.txt) acompaña al portable.
+
 # Estado de la edición base
 
 El paseo incluye la introducción Refugio D, el sendero Matices, el acabado Penumbra, la cabaña Abeto y la pared B. La experiencia recomendada usa la biblioteca local. El modo sin biblioteca incluye un disco ambiental. El álbum reúne cinco fotografías de Nochebuena. La carta y el álbum recuerdan una primera Navidad en la cabaña. El modo local admite las tres imágenes configuradas para los cuadros sin cargar el álbum personal.

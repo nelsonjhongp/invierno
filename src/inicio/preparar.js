@@ -1,3 +1,4 @@
+import {tr} from '../idioma.js'
 import {MathUtils} from 'three'
 // Mismos puntos de la trayectoria y misma duración. Repartir el giro entre más fotogramas.
 export function ritmo(t,variante){
@@ -16,19 +17,19 @@ export function preparar({scene,cam,renderer,penumbra,button,player},variante='D
  let listo=false,estado='modelos',visible=false
  status.carga=variante
  const progreso=window.inviernoWeb?.progreso
- texto.textContent='Cargando…'
- progreso?.(82,'Preparando la cabaña')
+ texto.textContent=tr('Cargando…')
+ progreso?.(82,tr('Preparando la cabaña'))
  button.disabled=true
  function habilitar(){
-  progreso?.(100,'Listo')
+  progreso?.(100,tr('Listo'))
   listo=true
   estado='listo'
-  texto.textContent='Comenzar'
+  texto.textContent=tr('Comenzar')
   button.disabled=false
   delete status.carga
   performance.mark('disponible')
  }
- penumbra.ready.then(()=>{progreso?.(88,'Preparando las luces');estado='inicio'}).catch(error=>{console.error(error);habilitar()})
+ penumbra.ready.then(()=>{progreso?.(88,tr('Preparando las luces'));estado='inicio'}).catch(error=>{console.error(error);habilitar()})
  return {
   ritmo:t=>ritmo(t,variante),
   comenzar(){
@@ -50,7 +51,7 @@ export function preparar({scene,cam,renderer,penumbra,button,player},variante='D
    renderer.setScissorTest(true)
    try{renderer.render(scene,auxiliar)}
    finally{renderer.setScissorTest(false)}
-   progreso?.(98-vistas.length,'Preparando el bosque')
+   progreso?.(98-vistas.length,tr('Preparando el bosque'))
   },
   despues(started,time){
    if(!visible){

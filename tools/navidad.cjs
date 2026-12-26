@@ -6,7 +6,7 @@ const edition = require('./edicion.cjs')
 const output = edition('navidad')
 const bytes = fs.readFileSync(edition('local').html)
 assert.equal(createHash('sha256').update(bytes).digest('hex'),
-  'f6761b10535e3903a8403ef50175b190c900275debfd7cd911b8d6ba253ca352',
+  '1abaee581dd67970ba2966585be3dbad298addbbd6d3fe9cb2f8851f1c98cc83',
   'La copia cambió. Revisar recursos y privacidad antes de autorizar otra entrega.')
 assert.ok(bytes.includes(',keepsake=null,tracks='))
 fs.mkdirSync(output.output,{recursive:true})

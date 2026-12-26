@@ -1,3 +1,4 @@
+import {tr} from './idioma.js'
 import {ajustes,menuPausa} from './ui/pausa.js'
 import {prepararPistas} from './audio/carga.js'
 import {refugio} from './inicio/index.js'
@@ -182,6 +183,7 @@ const menu=menuPausa(settings,resume,applySettings)
 function pause(){
  if(!running)return
  running=false
+ recapture.hidden=true
  key={}
  drag=false
  videoPausado=document.querySelector('.overlay video')
@@ -191,6 +193,18 @@ function pause(){
  if(document.pointerLockElement)document.exitPointerLock()
  menu.open()
 }
+const recapture=document.createElement('button')
+recapture.className='recapture'
+recapture.hidden=true
+recapture.textContent=tr('Haz clic para recuperar el ratón')
+recapture.style.cssText='inset:auto 50% 12% auto;transform:translateX(50%);padding:12px 20px;background:#151e30df;color:#fff6e5;border:1px solid #eed6ac;border-radius:6px;z-index:5'
+document.body.append(recapture)
+function capturar(){
+ if(!running||actions.panel||document.pointerLockElement||!document.body.requestPointerLock)return
+ function fallo(){if(running&&!actions.panel&&!document.pointerLockElement)recapture.hidden=false}
+ try{document.body.requestPointerLock()?.catch(fallo)}catch{fallo()}
+}
+recapture.onclick=capturar
 function resume(){
  if(!started||running)return
  menu.close()
@@ -198,7 +212,7 @@ function resume(){
  running=true
  ctxA.resume()
  videoPausado?.play().catch(()=>{})
- if(!actions.panel)document.body.requestPointerLock?.()?.catch(()=>{})
+ if(!actions.panel)capturar()
 }
 button.onclick=()=>{
  if(!intro.comenzar())return
@@ -208,24 +222,32 @@ button.onclick=()=>{
  applySettings()
  resume()
 }
-document.onpointerlockchange=()=>{if(locked&&!document.pointerLockElement&&!actions.mode)pause();locked=!!document.pointerLockElement}
+document.onpointerlockchange=()=>{
+ const perdido=locked&&!document.pointerLockElement
+ locked=!!document.pointerLockElement
+ recapture.hidden=true
+ if(!perdido||!running)return
+ if(actions.loading)actions.keys('Escape',sound,ctxA)
+ else if(!actions.mode)pause()
+}
 function readKey(code){
  if(!running)return
  actions.keys(code,sound,ctxA)
- if((!actions.mode||actions.mode==='placing')&&!locked)document.body.requestPointerLock?.()?.catch(()=>{})
+ if((!actions.mode||actions.mode==='placing')&&!locked)capturar()
 }
 onkeydown=e=>{
  if(menu.visible)return menu.key(e)
  if(e.repeat||!running)return
  if(e.code==='KeyP'){pause();return}
+ if(e.code==='Escape'&&!recapture.hidden){pause();return}
  if(running&&time>=9&&(actions.mode||['KeyE','KeyR'].includes(e.code))){
    const before=actions.mode
    if(['tapa','sobre'].includes(actions.panel)&&['Space','Enter'].includes(e.code))e.preventDefault()
    actions.keys(e.code,sound,ctxA)
    if(actions.mode){
      key={}
-     if(!locked&&before==='albums'&&actions.mode==='placing')document.body.requestPointerLock?.()?.catch(()=>{})
-   }else if(before&&!locked)document.body.requestPointerLock?.()?.catch(()=>{})
+     if(!locked&&before==='albums'&&actions.mode==='placing')capturar()
+   }else if(before&&!locked)capturar()
    return
  }
  key[e.code]=true
@@ -235,10 +257,11 @@ onkeydown=e=>{
 onkeyup=e=>key[e.code]=false
 onblur=pause
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-onmousedown=()=>{
+onmousedown=e=>{
+ if(e.target===recapture)return
  if(!running)return
  drag=true
- if(!locked&&!actions.panel)document.body.requestPointerLock?.()?.catch(()=>{})
+ if(!locked&&!actions.panel)capturar()
 }
 onmouseup=()=>drag=false
 onwheel=e=>{
@@ -284,7 +307,3 @@ penumbra.actualizar(inside)
 if(running)sound.mix(cam.position,cam.rotation.y,inside,door.rotation.y,!!(friends.active?.voice||friends.active?.reaction),actions.boost)
 intro.antes();penumbra.dibujar();intro.despues(started,time);requestAnimationFrame(update)}
 requestAnimationFrame(update)
-
-
-
-

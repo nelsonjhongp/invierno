@@ -1,0 +1,154 @@
+{
+  "ui": {
+    "Viento entre abetos": "Wind in the firs",
+    "Haz clic para recuperar el ratón": "Click to regain mouse control",
+    "Comenzar": "Start",
+    "Cargando…": "Loading…",
+    "Preparando la cabaña": "Preparing the cabin",
+    "Preparando el bosque": "Preparing the forest",
+    "Preparando las luces": "Preparing the lights",
+    "Listo": "Ready",
+    "Pausa": "Pause",
+    "En pausa": "Paused",
+    "Continuar": "Resume",
+    "Ajustes": "Settings",
+    "Controles": "Controls",
+    "Volver": "Back",
+    "Volumen": "Volume",
+    "Sensibilidad del ratón": "Mouse sensitivity",
+    "Resolución 3D": "3D resolution",
+    "Pantalla completa": "Fullscreen",
+    "Elegir": "Choose",
+    "Ajustar": "Adjust",
+    "Restablecer": "Reset",
+    "Mayús": "Shift",
+    "Caminar": "Walk",
+    "Ratón": "Mouse",
+    "Correr": "Run",
+    "Mirar": "Look",
+    "Interactuar": "Interact",
+    "Acariciar o cambiar de pista": "Pet or skip track",
+    "Pausar o continuar": "Pause or resume",
+    "Activada": "On",
+    "Desactivada": "Off",
+    "No disponible": "Unavailable",
+    "[E] Levantarse": "[E] Stand up",
+    "[E] Volver": "[E] Back",
+    "Saludar al señor de nieve": "Greet the snowman",
+    "Detener": "Stop",
+    "Saludar a ": "Greet ",
+    "　[R] Acariciar": "　[R] Pet",
+    "Saludar　[R] Acariciar": "Greet　[R] Pet",
+    "　[R] Siguiente": "　[R] Next",
+    "Explorar vinilos": "Browse records",
+    "Colección de vinilos": "Record collection",
+    "Explorar": "Browse",
+    "Repetir disco": "Replay record",
+    "Reanudar disco": "Resume record",
+    "Pausar disco": "Pause record",
+    "Leer el cuaderno": "Read the journal",
+    "Beber café": "Drink coffee",
+    "Abrir el regalo": "Open the gift",
+    "Añadir leña": "Add firewood",
+    "Apagar las luces": "Turn off the lights",
+    "Encender las luces": "Turn on the lights",
+    "Apagar lámpara": "Turn off the lamp",
+    "Encender lámpara": "Turn on the lamp",
+    "Añadir leña al fuego": "Add a log to the fire",
+    "Sentarse": "Sit down",
+    "Mirar la nieve": "Watch the snow",
+    "Cerrar": "Close",
+    "Abrir": "Open",
+    "Sonando": "Now playing",
+    "Pista anterior (↑)": "Previous track (↑)",
+    "Pista siguiente (↓)": "Next track (↓)",
+    "Vinilo anterior": "Previous record",
+    "Vinilo siguiente": "Next record",
+    "Vinilo": "Record",
+    "Seguir escuchando": "Keep listening",
+    "Reanudar": "Resume",
+    "Poner disco": "Play record",
+    "Portada": "Cover",
+    "Pistas": "Tracks",
+    "Preparando el disco… ": "Loading record… ",
+    "Colocando el disco…": "Putting the record on…",
+    "No se pudo abrir el disco. Pulsa E para reintentar.": "Could not load the record. Press E to retry.",
+    "Volver al libro": "Back to the book",
+    "Reproducir vídeo · ": "Play video · ",
+    "Ampliar · ": "Enlarge · ",
+    "Página anterior": "Previous page",
+    "Página siguiente": "Next page",
+    "Cerrar libro": "Close book",
+    "Cerrar · E": "Close · E",
+    "Álbum": "Album",
+    "Carta": "Letter",
+    "Guardar carta": "Put letter away",
+    "Guardar · Esc": "Put away · Esc",
+    "Guardar · E": "Put away · E",
+    "Guardar": "Put away",
+    "Abrir la carta": "Open the letter",
+    "Abrir el álbum": "Open the album",
+    "Ver portada": "View cover",
+    "Avanzar una página": "Next page",
+    "Volver una página": "Previous page",
+    "Toca el sello para abrir la carta": "Touch the seal to open the letter",
+    "Toca la portada para abrir": "Touch the cover to open the album",
+    "Toca o arrastra los bordes para pasar la hoja": "Tap or drag the edges to turn the page"
+  },
+  "book": [
+    [
+      "The first time",
+      "Our first Christmas here, we got lost twice. When we came round this bend and saw the light in the window, we broke into a run."
+    ],
+    [
+      "The one with the scarf",
+      "You gave him his hat. I lent him my scarf. Every December I build the same snowman, and every December I freeze."
+    ],
+    [
+      "One paw up",
+      "I asked who wanted to be in the Christmas photo. Mei Mei raised her paw. She raised it again when I asked who’d eaten my cookie."
+    ],
+    [
+      "Side B",
+      "Remember the record we played while we decorated the tree? This year, every time a side ended, Meowl gave me this look."
+    ],
+    [
+      "One more record",
+      "That first Christmas Eve, we said “one more record” so many times we ended up having breakfast by the tree. I took this photo just before dawn."
+    ]
+  ],
+  "letter": {
+    "title": "For you",
+    "lines": [
+      "I found that photo in the box of decorations today. On the back, you’d written “Next year, bring more cookies.”",
+      "This time I bought two boxes. We’ve got one left. You’ll have to ask Mei Mei about the other one.",
+      "When this record ends, shall we play another?",
+      "Merry Christmas."
+    ]
+  },
+  "messages": {
+    "snowman": [
+      "…",
+      "He doesn’t seem to have much to say.",
+      "Maybe he just wanted some company.",
+      "I’ll stay with you for a little while."
+    ],
+    "doorBlocked": "Step aside to close the door",
+    "coffee": [
+      "Still hot.",
+      "Just what I needed after that walk in the snow.",
+      "One more sip."
+    ],
+    "fire": "The logs begin to crackle."
+  },
+  "characters": {
+    "mei": {
+      "name": "Mei Mei",
+      "pet": "Mei Mei lets you pet her."
+    },
+    "meowl": {
+      "name": "Meowl",
+      "pet": "Meowl snuggles up."
+    }
+  }
+}

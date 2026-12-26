@@ -1,4 +1,6 @@
-import texts from '../../content/messages.json'
+import {traducir} from '../idioma.js'
+import textsBase from '../../content/messages.json'
+const texts=traducir('messages',textsBase)
 
 // El reloj avanza solo durante el paseo. Al cambiar de objeto se retira
 // el texto, pero se conserva la espera del objeto que lo originó.

@@ -1,3 +1,4 @@
+import {tr} from '../idioma.js'
 // La misma ruta de entrada sirve para los atajos y para los clics.
 const two=n=>String(n).padStart(2,'0')
 const duration=s=>s?Math.floor(s/60)+':'+two(s%60):''
@@ -55,7 +56,7 @@ export function carousel(header,content,footer,send){
    const current=song.id===sound?.current,playing=current&&!sound.paused
    content.className='albums'
    if(rebuild||content.children.length!==n)content.replaceChildren(...albums.map(sleeve))
-   header.replaceChildren(element('span','Colección de vinilos'),element('small',two(index+1)+' / '+two(n)))
+   header.replaceChildren(element('span',tr('Colección de vinilos')),element('small',two(index+1)+' / '+two(n)))
    for(const [i,card] of Array.from(content.children).entries()){
      const delta=(i-index+n+Math.floor(n/2))%n-Math.floor(n/2)
      const d=Math.abs(delta),turn=!d&&flipped
@@ -70,23 +71,23 @@ export function carousel(header,content,footer,send){
    }
    const line=element('div','','pista')
    line.setAttribute('aria-live','polite')
-   if(songs.length>1)line.append(nav('ArrowUp','‹','Pista anterior (↑)'),element('small',two(track+1)+' / '+two(songs.length)))
+   if(songs.length>1)line.append(nav('ArrowUp','‹',tr('Pista anterior (↑)')),element('small',two(track+1)+' / '+two(songs.length)))
    line.append(element('span',song.title||album.name),element('small',duration(song.seconds)))
-   if(songs.length>1)line.append(nav('ArrowDown','›','Pista siguiente (↓)'))
-   if(playing)header.append(element('em','Sonando'))
+   if(songs.length>1)line.append(nav('ArrowDown','›',tr('Pista siguiente (↓)')))
+   if(playing)header.append(element('em',tr('Sonando')))
    const actions=element('div','','commands')
    if(n>1){
      const pair=element('div','','pair')
-     pair.append(button('KeyA','A',''),button('KeyD','D',''),'Vinilo')
-     pair.firstChild.setAttribute('aria-label','Vinilo anterior')
-     pair.children[1].setAttribute('aria-label','Vinilo siguiente')
+     pair.append(button('KeyA','A',''),button('KeyD','D',''),tr('Vinilo'))
+     pair.firstChild.setAttribute('aria-label',tr('Vinilo anterior'))
+     pair.children[1].setAttribute('aria-label',tr('Vinilo siguiente'))
      actions.append(pair)
    }
-   const play=button('KeyE','E',playing?'Seguir escuchando':current?'Reanudar':'Poner disco')
+   const play=button('KeyE','E',playing?tr('Seguir escuchando'):current?tr('Reanudar'):tr('Poner disco'))
    play.className='action'
    actions.append(play)
-   if(songs.length>1)actions.append(button('KeyR','R',flipped?'Portada':'Pistas'))
-   actions.append(button('KeyQ','Q','Volver'))
+   if(songs.length>1)actions.append(button('KeyR','R',flipped?tr('Portada'):tr('Pistas')))
+   actions.append(button('KeyQ','Q',tr('Volver')))
    footer.replaceChildren(line,actions)
    if(focused)panel.querySelector('[data-key="'+focused+'"]')?.focus({preventScroll:true})
  }

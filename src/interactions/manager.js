@@ -1,7 +1,10 @@
+import {tr,traducir} from '../idioma.js'
 import {album as crearAlbum} from '../ui/abeto/album.js'
 import {respuestas} from './respuestas.js'
-import texts from '../../content/messages.json'
-import characters from '../../content/characters.json'
+import textsBase from '../../content/messages.json'
+const texts=traducir('messages',textsBase)
+import charactersBase from '../../content/characters.json'
+const characters=traducir('characters',charactersBase)
 import * as T from 'three'
 import {interfaceLayer} from '../ui/lectura.js'
 import {rod,mat,oak} from '../objetos/kit.js'
@@ -133,7 +136,7 @@ export function interactions({corner,scene,cam,disc,entrance,friends,readKey}){
      const amount=returning?startBack*(1-w):w
      cam.position.lerpVectors(origin,view.eye,amount)
      cam.quaternion.slerpQuaternions(rotation,view.q,amount)
-     if(!returning&&t>=.4)ui.show(mode==='seat'?'[E] Levantarse':'[E] Volver')
+     if(!returning&&t>=.4)ui.show(mode==='seat'?tr('[E] Levantarse'):tr('[E] Volver'))
      if(!returning){startBack=w;elapsedBack=0}
      if(returning&&w>=1)reset()
    }else if(mode==='log'){
@@ -210,32 +213,32 @@ export function interactions({corner,scene,cam,disc,entrance,friends,readKey}){
      target={label,run,actor,...info}
    }
    if(z>0&&(!feedback.terminado||feedback.activo))
-     offer(new V(4.32,1.37,3.16),.6,2.65,'Saludar al señor de nieve',feedback.saludar,null,{id:'nieve'})
+     offer(new V(4.32,1.37,3.16),.6,2.65,tr('Saludar al señor de nieve'),feedback.saludar,null,{id:'nieve'})
    if(z<0&&z>-8&&Math.abs(x)<4){
      for(const a of friends.actors){
        if(!sound.buffers[a.clip])continue
        const busy=friends.active
        if(busy&&busy.clip!==a.clip)continue
-       offer(a.center,.32,2.35,busy?'Detener':'Saludar a '+a.name+'　[R] Acariciar',()=>friends.start(a,sound,ctx),a,{id:a.clip})
+       offer(a.center,.32,2.35,busy?tr('Detener'):tr('Saludar a ')+a.name+tr('　[R] Acariciar'),()=>friends.start(a,sound,ctx),a,{id:a.clip})
      }
-     offer(new V(3.31,1.18,-2.37),.24,2.35,'Explorar vinilos',()=>begin('albums',null,sound),null,{subject:'Colección de vinilos',action:'Explorar'})
+     offer(new V(3.31,1.18,-2.37),.24,2.35,tr('Explorar vinilos'),()=>begin('albums',null,sound),null,{subject:tr('Colección de vinilos'),action:tr('Explorar')})
      const song=ui.info(sound.current)
-     offer(new V(3.31,1.12,-2.97),.29,2.35,position.finished?'Repetir disco':sound.paused?'Reanudar disco':'Pausar disco',()=>sound.paused?sound.resumeRecord():sound.pauseRecord(),null,{...song,position})
-     offer(new V(-.39,.67,-4),.16,2.15,'Leer el cuaderno',()=>begin('book',null,sound))
-     offer(new V(-1.08,.71,-3.91),.105,2,'Beber café',()=>begin('coffee',cup),null,{id:'cafe'})
-     offer(new V(1.78,.34,-5.29),.22,2.6,'Abrir el regalo',()=>begin('gift',null,sound))
-     offer(new V(-1.32,.83,-6.64),.69,2.65,'Añadir leña',()=>begin('log'),null,{id:'fuego'})
-     offer(new V(2.28,1.68,-6.2),.87,2.95,lights?'Apagar las luces':'Encender las luces',()=>{
+     offer(new V(3.31,1.12,-2.97),.29,2.35,position.finished?tr('Repetir disco'):sound.paused?tr('Reanudar disco'):tr('Pausar disco'),()=>sound.paused?sound.resumeRecord():sound.pauseRecord(),null,{...song,position})
+     offer(new V(-.39,.67,-4),.16,2.15,tr('Leer el cuaderno'),()=>begin('book',null,sound))
+     offer(new V(-1.08,.71,-3.91),.105,2,tr('Beber café'),()=>begin('coffee',cup),null,{id:'cafe'})
+     offer(new V(1.78,.34,-5.29),.22,2.6,tr('Abrir el regalo'),()=>begin('gift',null,sound))
+     offer(new V(-1.32,.83,-6.64),.69,2.65,tr('Añadir leña'),()=>begin('log'),null,{id:'fuego'})
+     offer(new V(2.28,1.68,-6.2),.87,2.95,lights?tr('Apagar las luces'):tr('Encender las luces'),()=>{
        lights=!lights
        feedback.esperar('arbol',.55)
      },null,{id:'arbol'})
-     offer(new V(-3.18,1.69,-1.62),.365,2.25,corner.lamp.on?'Apagar lámpara':'Encender lámpara',()=>{
+     offer(new V(-3.18,1.69,-1.62),.365,2.25,corner.lamp.on?tr('Apagar lámpara'):tr('Encender lámpara'),()=>{
        corner.lamp.toggle()
        feedback.esperar('lampara',.35)
      },null,{id:'lampara'})
-     offer(new V(.59,.5,-7.02),.41,2.15,'Añadir leña al fuego',()=>begin('log'),null,{id:'fuego'})
-     offer(new V(-2.97,.91,-2.85),.66,2.45,'Sentarse',()=>rest('seat',new V(-2.89,1.41,-2.85),new V(.35,1.02,-5.65)))
-     offer(new V(4,2,-3.36),.86,2.85,'Mirar la nieve',()=>rest('window',new V(3.59,1.84,-3.77),new V(8,1.5,-3.77)))
+     offer(new V(.59,.5,-7.02),.41,2.15,tr('Añadir leña al fuego'),()=>begin('log'),null,{id:'fuego'})
+     offer(new V(-2.97,.91,-2.85),.66,2.45,tr('Sentarse'),()=>rest('seat',new V(-2.89,1.41,-2.85),new V(.35,1.02,-5.65)))
+     offer(new V(4,2,-3.36),.86,2.85,tr('Mirar la nieve'),()=>rest('window',new V(3.59,1.84,-3.77),new V(8,1.5,-3.77)))
    }
    if(doorAction)target=doorAction.blocked?{label:texts.doorBlocked}:doorAction
    const message=feedback.mostrar(target?.id)
@@ -247,10 +250,10 @@ export function interactions({corner,scene,cam,disc,entrance,friends,readKey}){
    }
    const pet=target?.actor&&!friends.active
    const subject=pet?target.actor.name:target?.subject||''
-   const action=pet?'Saludar　[R] Acariciar':target?.action||(target?.label||'')+(target?.next?'　[R] Siguiente':'')
+   const action=pet?tr('Saludar　[R] Acariciar'):target?.action||(target?.label||'')+(target?.next?tr('　[R] Siguiente'):'')
    const hint=target?.run?'[E] '+action:action
    ui.show(hint||'',target?.anchor,false,subject)
    if(target?.position)ui.progress(position)
  }
- return {update,keys,lookAround,get mode(){return mode},get boost(){return boost},get panel(){return ui.mode||((mode==='book'||mode==='gift')?lectura.fase:'')},get label(){return target?.label}}
+ return {update,keys,lookAround,get loading(){return ui.loading},get mode(){return mode},get boost(){return boost},get panel(){return ui.mode||((mode==='book'||mode==='gift')?lectura.fase:'')},get label(){return target?.label}}
 }

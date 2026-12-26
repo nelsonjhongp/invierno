@@ -2,13 +2,19 @@
 
 [![La cabaña entre los abetos, captura del juego](docs/media/Fachada.jpg)](https://nelsonjhongp.github.io/invierno/)
 
-**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.7/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.7/Invierno-1.1.0-rc.7-navidad-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.7/Invierno.html)
+**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0/Invierno-1.1.0-navidad-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0/Invierno.html)
 
 Sigue el sendero hasta la cabaña. Antes de abrir la puerta ya se oye el tocadiscos. Dentro te esperan Mei Mei, Meowl y una carta de Navidad.
 
+[Galería interactiva](https://nelsonjhongp.github.io/invierno/galeria/) · [Manual / English guide](docs/MANUAL.txt) · [Notas de versión](CHANGELOG.md)
+
 ## Elige cómo jugar
 
-La edición de Navidad es gratuita. Las cuatro opciones incluyen los 10 vinilos, las 16 canciones y los mismos sonidos y cuadros.
+La edición de Navidad es gratuita. Selecciona **English** en la portada para cambiar el idioma.
+
+*Choose English on the title screen to play in English. Your choice is saved on this device.*
+
+Las cuatro opciones incluyen los 10 vinilos, las 16 canciones y los mismos sonidos y cuadros.
 
 | Opción | Cómo empezar |
 | --- | --- |
@@ -43,6 +49,9 @@ Elige un disco, dale la vuelta y escucha cómo cambia la música al salir al por
 | Pasar las hojas del álbum | A y D, clic o arrastre |
 | Volver de una vista | Q o Esc |
 | Pausar y abrir ajustes | P y después A |
+| Continuar | P o el botón Continuar |
+| Seleccionar vinilo y pista | A/D y ↑/↓ |
+| Girar la funda, confirmar o cancelar la carga | R, E o Esc |
 
 ## De dónde salió la idea
 
