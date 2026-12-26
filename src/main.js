@@ -201,10 +201,11 @@ recapture.style.cssText='inset:auto 50% 12% auto;transform:translateX(50%);paddi
 document.body.append(recapture)
 function capturar(){
  if(!running||actions.panel||document.pointerLockElement||!document.body.requestPointerLock)return
- function fallo(){if(running&&!actions.panel&&!document.pointerLockElement)recapture.hidden=false}
- let solicitud
- try{solicitud=document.body.requestPointerLock()}catch{fallo();return}
- solicitud?.catch(fallo)
+ async function solicitar(){
+  try{await document.body.requestPointerLock()}
+  catch{if(running&&!actions.panel&&!document.pointerLockElement)recapture.hidden=false}
+ }
+ void solicitar()
 }
 recapture.onclick=capturar
 function resume(){
