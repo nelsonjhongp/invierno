@@ -1,5 +1,11 @@
 # Historial
 
+## 1.1.0-rc.7
+
+- Pages inicia con la primera pista, los efectos y todos los recursos visuales. Las otras quince pistas se descargan durante el juego.
+- Indicador de avance, reintentos, validación de integridad e icono de navegador.
+- HTML y EXE autónomos con la colección completa.
+
 ## 1.1.0-rc.4 · Preparación de la demo
 
 - Una tarea de compilación prepara y comprueba el HTML para alojamiento estático.

@@ -15,9 +15,12 @@ export function preparar({scene,cam,renderer,penumbra,button,player},variante='D
  const auxiliar=cam.clone()
  let listo=false,estado='modelos',visible=false
  status.carga=variante
+ const progreso=window.inviernoWeb?.progreso
  texto.textContent='Cargando…'
+ progreso?.(82,'Preparando la cabaña')
  button.disabled=true
  function habilitar(){
+  progreso?.(100,'Listo')
   listo=true
   estado='listo'
   texto.textContent='Comenzar'
@@ -25,11 +28,12 @@ export function preparar({scene,cam,renderer,penumbra,button,player},variante='D
   delete status.carga
   performance.mark('disponible')
  }
- penumbra.ready.then(()=>{estado='inicio'}).catch(error=>{console.error(error);habilitar()})
+ penumbra.ready.then(()=>{progreso?.(88,'Preparando las luces');estado='inicio'}).catch(error=>{console.error(error);habilitar()})
  return {
   ritmo:t=>ritmo(t,variante),
   comenzar(){
    if(!listo)return false
+   window.inviernoWeb?.anticipar(collection)
    if(!panel?.hidden&&estado==='listo')performance.mark('clic')
    if(panel)panel.hidden=true
    return true
@@ -46,6 +50,7 @@ export function preparar({scene,cam,renderer,penumbra,button,player},variante='D
    renderer.setScissorTest(true)
    try{renderer.render(scene,auxiliar)}
    finally{renderer.setScissorTest(false)}
+   progreso?.(98-vistas.length,'Preparando el bosque')
   },
   despues(started,time){
    if(!visible){

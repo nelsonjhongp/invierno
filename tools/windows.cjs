@@ -42,6 +42,7 @@ async function pack(){
  '/nologo','/optimize+','/codepage:65001','/platform:x64','/target:winexe','/out:'+edition.exe,
  '/win32icon:'+out('invierno.ico'),'/resource:'+out('paseo.gz')+',paseo','/resource:'+out('Licencias.txt')+',licencias',
  '/resource:'+sdk+'/runtimes/win-x64/native/WebView2Loader.dll,loader',...dlls,out('Invierno.cs')].map(a=>a.replaceAll('/','\\').replace(/^\\/,'/')))
+ if(edition.mode==='navidad')require('./pages.cjs')(fs.readFileSync(edition.html,'utf8'))
  console.log(edition.exe,fs.statSync(edition.exe).size)
 }
 pack().catch(e=>{console.error(e);process.exitCode=1})

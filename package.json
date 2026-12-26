@@ -1,6 +1,6 @@
 {
   "name": "invierno",
-  "version": "1.1.0-rc.5",
+  "version": "1.1.0-rc.7",
   "description": "Paseo invernal en primera persona con Three.js, jugable sin conexión.",
   "scripts": {
     "build": "node tools/build.cjs",
@@ -9,6 +9,7 @@
     "windows": "npm run build && node tools/windows.cjs",
     "test:pausa": "npm run build && node tests/pausa.cjs",
     "test": "npm run build && node tests/walk.cjs",
+    "test:pages": "node tests/pages.cjs",
     "test:all": "npm test && node tests/interacciones.cjs && node tests/pausa.cjs && node tests/casa.cjs && node tools/visor.cjs && node tests/visor.cjs",
     "album:shots": "npm run build && node tests/casa.cjs --album",
     "test:visual": "npm run build && node tests/casa.cjs && node tests/weather.cjs",

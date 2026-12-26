@@ -33,8 +33,9 @@ export function createSound(ctx,tracks,{alcance=33,acustica}={}){
     const decoded=[]
     for(const s of songs){
       if(buffers[s.id]){decoded.push(buffers[s.id]);continue}
-      if(!s.data)throw Error('Falta el audio del vinilo')
-      decoded.push(await ctx.decodeAudioData(bytesMP3(s.data).buffer))
+      const bytes=s.data?bytesMP3(s.data).buffer:await window.inviernoWeb?.pista(s)
+      if(!bytes)throw Error('Falta el audio del vinilo')
+      decoded.push(await ctx.decodeAudioData(bytes))
     }
     for(const id of Object.keys(buffers))if(id.startsWith('vinilo-'))delete buffers[id]
     songs.forEach((s,i)=>buffers[s.id]=decoded[i])

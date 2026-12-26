@@ -2,7 +2,7 @@
 
 [![La cabaña entre los abetos, captura del juego](docs/media/Fachada.jpg)](https://nelsonjhongp.github.io/invierno/)
 
-**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno-1.1.0-rc.5-navidad-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.html)
+**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.7/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.7/Invierno-1.1.0-rc.7-navidad-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.7/Invierno.html)
 
 Sigue el sendero hasta la cabaña. Antes de abrir la puerta ya se oye el tocadiscos. Dentro te esperan Mei Mei, Meowl y una carta de Navidad.
 
@@ -12,9 +12,9 @@ La edición de Navidad es gratuita. Las cuatro opciones incluyen los 10 vinilos,
 
 | Opción | Cómo empezar |
 | --- | --- |
-| Navegador | Usa un ordenador con teclado, ratón y WebGL 2. La primera carga puede tardar porque el HTML pesa 104 MB. |
+| Navegador | Usa un ordenador con teclado, ratón y WebGL 2. La carga inicial pesa unos 20 MB antes de la compresión de red. Las pistas adicionales se descargan durante la partida. |
 | Windows | Abre el EXE en Windows x64 con .NET Framework 4.8 y WebView2 Runtime. |
-| HTML | Guarda el archivo y ábrelo en Chrome sin conexión. |
+| HTML | Guarda el archivo completo (104 MB) y ábrelo en Chrome sin conexión. |
 | Portable | Extrae el ZIP y elige el EXE o el HTML. Incluye instrucciones y avisos de terceros. |
 
 [Versiones y descargas](https://github.com/nelsonjhongp/invierno/releases) · [Uso y créditos](AVISOS.md) · [Cómo se hizo](docs/CREACION.md)
@@ -105,6 +105,7 @@ Las variantes locales requieren una [carpeta externa de datos](docs/EDICIONES.md
 | Comando | Qué comprueba o genera |
 | --- | --- |
 | `npm run build:web` | Prepara la demo para GitHub Pages o Vercel en `dist/web/` |
+| `npm run test:pages` | Tras `npm run navidad`, verifica la carga progresiva, los discos, los reintentos y el HTML sin conexión |
 | `npm test` | Compila y recorre el sendero y la casa en Chrome |
 | `npm run portable` | ZIP de demostración con el HTML y el EXE para Windows |
 | `npm run portable:local` | ZIP privado con biblioteca y cuadros configurados |

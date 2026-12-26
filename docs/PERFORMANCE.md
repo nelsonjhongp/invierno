@@ -15,3 +15,9 @@ La comprobación de sonido se puede repetir con `npm test` seguido de `node test
 La compilación usa sharp en tools/optimizar.cjs. Para las texturas de los peluches solo admite WebP sin pérdida si se conserva el búfer RGBA completo. Mantiene la geometría. El manifiesto de audio se integra en el HTML.
 
 El disco se decodifica pista por pista al seleccionarlo. Se conservan los búferes del disco anterior hasta tener listo el nuevo. En pausa se suspende el contexto y se omiten las pasadas de renderizado salvo al redimensionar. El ajuste de resolución modifica únicamente el lienzo 3D y mantiene el perfil original al 100 %.
+
+## Carga de Navidad en Pages
+
+La portada cuenta bytes descomprimidos hasta el 80 %. El resto indica hitos de preparación de la escena, materiales y vistas previas. El botón se habilita al finalizar. Las descargas se validan con SHA-256. Un fallo permite reintentar sin reutilizar la respuesta de caché.
+
+La pista inicial y los efectos se mantienen integrados. Tras comenzar se anticipa una pista de baja prioridad salvo si el navegador solicita ahorrar datos. Al elegir un vinilo se descargan y decodifican las pistas necesarias para reproducir el álbum de forma continua. Los nombres incluyen una huella del contenido y el navegador gestiona la caché. El HTML y Windows se mantienen autónomos.

@@ -137,7 +137,7 @@ export function interfaceLayer(readKey,reference=false,estilo){
        loading=false
        if(document.pointerLockElement)document.exitPointerLock()
        draw()
-       title.textContent='No se pudo abrir el disco. Elige otro.'
+       title.textContent='No se pudo abrir el disco. Pulsa E para reintentar.'
      })
      return
    }else if(mode==='albums'&&['ArrowUp','ArrowDown','KeyW','KeyS'].includes(code)){

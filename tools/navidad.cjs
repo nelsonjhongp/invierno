@@ -6,19 +6,10 @@ const edition = require('./edicion.cjs')
 const output = edition('navidad')
 const bytes = fs.readFileSync(edition('local').html)
 assert.equal(createHash('sha256').update(bytes).digest('hex'),
-  'ed0fa84b093d3b36f54ea87b3a108953d93ab03145d03ecc5cd9f04b9c167527',
+  'f6761b10535e3903a8403ef50175b190c900275debfd7cd911b8d6ba253ca352',
   'La copia cambió. Revisar recursos y privacidad antes de autorizar otra entrega.')
 assert.ok(bytes.includes(',keepsake=null,tracks='))
 fs.mkdirSync(output.output,{recursive:true})
 assert.ok(!fs.lstatSync(output.output).isSymbolicLink())
 fs.writeFileSync(output.html,bytes)
 console.log('Navidad verificada', output.html)
-
-// Los metadatos sociales solo se añaden a Pages. Conserva intacto el portable.
-const html = bytes.toString('utf8')
-const tags = fs.readFileSync('tools/portada.html','utf8').replaceAll('\r\n','\n')
-assert.ok(html.includes('</title>'))
-fs.mkdirSync('dist/pages',{recursive:true})
-assert.ok(!fs.lstatSync('dist/pages').isSymbolicLink())
-fs.copyFileSync('docs/media/Fachada.jpg','dist/pages/portada.jpg')
-fs.writeFileSync('dist/pages/index.html',html.replace('</title>', '</title>\n' + tags))
