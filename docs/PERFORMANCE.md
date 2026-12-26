@@ -1,0 +1,17 @@
+# Rendimiento
+
+Tras compilar, ejecutar `node experiments/geometria/medir.cjs` para comparar el mismo fotograma con y sin descarte en once vistas de la base F. El informe local `dist/qa/geometria.json` contiene triángulos enviados, llamadas base, píxeles RGB distintos y diferencia máxima por canal. La prueba comprueba que bajen los triángulos y que la diferencia por canal no supere tres niveles sobre 255.
+
+[visibility.js](../src/world/visibility.js) conserva las matrices originales de las copas. Antes de dibujar, compacta las visibles según sus cajas en coordenadas de mundo. El suelo y la nieve se dividen en sectores de 24 × 24 celdas. Solo cambian los índices enviados al variar los sectores visibles. Se mantienen las normales y las alturas originales. Si la cámara y su proyección no cambian, se reutiliza la selección anterior.
+
+`npm run benchmark` compila el HTML, abre Chrome sin conexión en una ventana de 960 × 540 y registra intervalos de requestAnimationFrame en la vista inicial. Descarta diez intervalos y calcula mediana y percentil 95 de los cuarenta siguientes. El resultado local queda en dist/qa/benchmark.json.
+
+Esta prueba usa Chrome sin interfaz con soporte de renderizado por software. No representa los FPS de una partida con GPU ni mide el recorrido completo. Para comparar versiones, conserva navegador, resolución, variante visual, cámara y equipo. Registra por separado los tiempos de carga y los intervalos al caminar, abrir la puerta y alternar las luces.
+
+La comprobación de sonido se puede repetir con `npm test` seguido de `node tests/audio.cjs`. El archivo de escucha queda en dist/qa/review.webm y permite escuchar la transición de exterior a interior.
+
+## Recursos del paseo
+
+La compilación usa sharp en tools/optimizar.cjs. Para las texturas de los peluches solo admite WebP sin pérdida si se conserva el búfer RGBA completo. Mantiene la geometría. El manifiesto de audio se integra en el HTML.
+
+El disco se decodifica pista por pista al seleccionarlo. Se conservan los búferes del disco anterior hasta tener listo el nuevo. En pausa se suspende el contexto y se omiten las pasadas de renderizado salvo al redimensionar. El ajuste de resolución modifica únicamente el lienzo 3D y mantiene el perfil original al 100 %.

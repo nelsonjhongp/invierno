@@ -1,0 +1,61 @@
+.overlay.reading{pointer-events:auto;grid-template-rows:3% 84% 13%;background:radial-gradient(#26181044,#100b09b5);backdrop-filter:blur(5px)}
+.reading button{cursor:pointer;color:inherit;border:0;background:none;font:inherit;padding:0}
+.reading button:focus-visible,.letter:focus-visible{outline:2px solid #bf8750;outline-offset:4px}
+.reading footer{display:flex;align-items:center;gap:10px;font:14px system-ui;font-variant-numeric:tabular-nums}
+.reading footer button,.viewer button{border:1px solid #fff5;border-radius:30px;background:#211510aa;height:40px;min-width:40px;font:26px/1 Georgia}
+.reading footer button:last-child{padding:0 18px;font:14px system-ui}
+.reading footer button:hover:enabled,.viewer button:hover{background:#733e35}
+.reading button:disabled{opacity:.3;cursor:default}
+.reader{--size:min(44vw,67vh,650px);width:100%;height:100%;display:grid;place-items:center;color:#503729;text-shadow:none;letter-spacing:normal;font:calc(var(--size)*.047)/1.5 "Segoe Print","Bradley Hand",Georgia,serif}
+.spread{display:flex;position:relative;perspective:1300px;background:#772e2a var(--cloth);background-blend-mode:multiply;border-radius:.4em;padding:.47em .52em .75em;box-shadow:inset 0 0 4px #edbc8e,0 4px #411718,0 18px 34px #130901aa;transform:rotate(-1deg)}
+.spread:before{content:"";position:absolute;top:95%;left:78%;width:4%;height:11%;background:linear-gradient(90deg,#551728,#983945,#6e222b);transform:rotate(-6deg);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.leaf,.letter{background:linear-gradient(110deg,#fffaf0,#f6e9cc),linear-gradient(#ffffffcf,#ffffffcf),var(--paper);background-blend-mode:multiply,normal,normal;box-sizing:border-box}
+.leaf{position:relative;width:var(--size);height:calc(var(--size)*1.14);padding:calc(var(--size)*.07) calc(var(--size)*.1);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.9em;text-wrap:balance;box-shadow:inset 0 0 28px #94693626,0 2px #c3a781,0 4px #e4cfa3,0 6px #ad9064;border-radius:2% 4% 4% 2%;transform-origin:left}
+.leaf:first-child{border-radius:4% 2% 2% 4%;transform-origin:right}
+.leaf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#48261655,transparent 9%,#fff8d946 16%,transparent 42%);pointer-events:none}
+.leaf:first-child:after{transform:scaleX(-1)}
+.leaf.turning{position:absolute;top:.47em;left:50%;z-index:3;pointer-events:none}
+.leaf.turning.back{left:.52em;transform-origin:right}
+.dedication{font-size:2.1em;color:#722d2a;transform:rotate(-4deg)}
+.dedication small{display:block;font:italic .41em Georgia;margin-top:1.6em;color:#785f47}
+.sketch{width:32%;stroke:#646c4e;stroke-width:1.6;fill:none;stroke-linecap:round}
+.duck{position:absolute;bottom:7%;left:13%;width:20%}
+.stars{width:12%;stroke:#996134;stroke-width:3}
+.leaf .print{flex:none;position:relative;width:92%;height:67%;padding:.35em .35em .76em;background:#fffcf3;box-shadow:1px 3px 8px #34201055;transform:rotate(var(--angle,-3deg));transition:scale .2s;cursor:zoom-in}
+.print span{display:block;overflow:hidden;width:100%;height:100%}
+.print img{width:100%;height:100%;object-fit:cover;filter:saturate(.88)}
+.print:hover,.print:focus-visible{scale:1.025}
+.print:before{content:"";position:absolute;top:-4%;left:34%;width:32%;height:1em;background:#d8c392aa;transform:rotate(5deg);z-index:1}
+.leaf .clip{cursor:pointer}
+.clip:after{content:"▶";position:absolute;bottom:1.5em;left:1em;background:#140e0bad;border:1px solid #fff9;border-radius:50%;width:2.3em;line-height:2.3;color:white;font: .78em/2.3 system-ui}
+.letter{max-height:78vh;overflow:auto;width:min(91vw,110vh,760px);padding:1.35em 2em;text-align:left;font-size:clamp(14px,min(2.46vh,4.3vw),21px);box-shadow:0 12px 34px #180e07a8,inset 0 0 40px #94532121;transform:rotate(-1deg);scrollbar-width:thin;scrollbar-color:#906a4b77 transparent}
+.letter p{margin:0 0 .72em;white-space:pre-line}
+.letter p:first-child,.letter p:last-child{color:#782f2b;font-size:1.16em}
+.letter p:last-child{text-align:right;margin:0}
+.viewer{position:absolute;inset:0;background:#130e0cee;display:grid;place-items:center;z-index:4}
+.viewer :is(img,video){max-width:96vw;max-height:93vh;box-shadow:0 4px 25px #0007}
+.viewer button{position:absolute;top:3%;right:3%}
+@media(max-aspect-ratio:4/5){
+ .reader{--size:min(89vw,34vh)}
+ .reading footer{zoom:clamp(1,calc(100vw / 480px),2)}
+ .letter{font-size:clamp(16px,4vw,24px);padding:1.5em}
+ .leaf:has(.pine){transform-origin:bottom}
+ .spread{flex-direction:column}
+ .leaf{transform-origin:top}
+ .leaf:first-child{transform-origin:bottom}
+ .leaf:after{background:linear-gradient(#48261638,transparent 7%)}
+ .leaf:first-child:after{transform:scaleY(-1)}
+ .spread .leaf.turning{top:50%;left:.52em;transform-origin:top}
+ .spread .leaf.turning.back{top:.47em;transform-origin:bottom}
+}
+@media(max-height:460px){.reading footer button{height:32px}.reading footer{gap:6px}}
+@media(prefers-reduced-motion:reduce){.reading,.reading .print{transition:none;animation:none}}
+
+/* Las fotos de Navidad se muestran completas, incluida la panorámica final. */
+.leaf.navidad.foto .print{width:99%;height:auto;aspect-ratio:5/4;padding:.34em;border:.05em solid #89634144}
+.leaf.navidad.foto .room{aspect-ratio:16/9}
+.leaf.navidad.foto .print img{object-fit:contain;filter:none}
+.leaf.navidad.relato{text-align:center;gap:1.05em}
+.navidad.relato>div:first-child{color:#782f2b;font:italic 1.42em/1.12 Georgia,serif}
+.navidad.relato>div:first-child:after{content:"✦";display:block;font:normal .55em/1 Georgia,serif;color:#956432;margin:.85em auto 0}
+.navidad.relato>div:nth-child(2){font-size:.98em;line-height:1.6;text-wrap:pretty}

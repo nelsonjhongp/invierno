@@ -1,0 +1,42 @@
+/* El comparador conserva la referencia anterior sin esta capa. */
+.hud.integrated:not(.comment){
+ background:radial-gradient(ellipse,#110e0ce0 18%,#110e0cab 45%,transparent 74%);
+ padding:18px 44px;line-height:1.8;box-sizing:border-box;text-shadow:0 1px 4px #000,0 0 9px #000
+}
+.hud.integrated .subject{display:block}
+.cabin .leaf,.cabin .letter{
+ background-image:linear-gradient(105deg,#f7f4ed,#eee9dd),linear-gradient(#fffffff4,#fffffff4),var(--paper)
+}
+.cabin .leaf .print{padding:.28em .28em .43em;box-shadow:0 2px 5px #37261942}
+.cabin .print:before{display:none}
+.cabin .print{transform:rotate(-1deg)}
+.cabin .spread{background-color:#612d26;transform:rotate(-.45deg)}
+.cabin:has(.spread) footer{
+ display:flex;align-items:center;gap:6px;background:#151614de;border:1px solid #fff2;
+ border-radius:40px;padding:3px 8px;color:#f3eee6;font:14px system-ui;font-variant-numeric:tabular-nums
+}
+.cabin:has(.spread) footer button:not(:last-child){
+ background:transparent;border:0;color:inherit;font:25px/1 system-ui;cursor:pointer;
+ height:38px;min-width:38px;border-radius:30px;padding:0
+}
+.cabin:has(.spread) footer button:last-child,.cabin .viewer button{
+ position:fixed;top:3%;right:2.4%;padding:0;width:40px;height:40px;background:#181916cc;
+ border:1px solid #fff4;border-radius:50%;font:22px/1 system-ui
+}
+.cabin footer button:hover:enabled,.cabin .viewer button:hover{background:#52483d}
+.cabin:has(.albums){pointer-events:auto}
+.cabin .album{cursor:pointer}
+.cabin .album img{user-select:none;-webkit-user-drag:none}
+.cabin .album[aria-hidden=true],.cabin:has(.playing){pointer-events:none}
+.cabin:has(.albums) button:focus-visible{outline:2px solid #e4c492;outline-offset:1px}
+@media(max-width:760px){
+ .hud.integrated:not(.comment){padding:13px 18px;max-width:98vw}
+}
+@media(max-height:480px){
+ .cabin:has(.spread){grid-template-rows:2% 80% 18%}
+ .cabin:has(.spread) .reader{--size:min(41vw,62vh)}
+}
+@media(max-aspect-ratio:4/5){
+ .cabin:has(.spread) footer{zoom:1}
+ .cabin:has(.spread) .reader{--size:min(86vw,32vh)}
+}

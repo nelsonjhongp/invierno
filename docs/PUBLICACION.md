@@ -1,0 +1,20 @@
+# Distribución de Invierno
+
+| Destino | Qué se entrega |
+| --- | --- |
+| Rama `main` | Fuentes seleccionadas, imágenes del juego, documentación y pruebas. |
+| GitHub Releases | ZIP portable de la demo, HTML autónomo y sumas SHA-256 de la versión. |
+| GitHub Pages o Vercel | El contenido de `dist/web/` generado por `npm run build:web`. |
+| Equipo personal | La colección, los recuerdos y todos los archivos obtenidos con las variantes locales. |
+
+## Preparar una versión
+
+Trabaja en una copia limpia. Con Node.js 24 y Chrome, ejecuta `npm ci`, `npm run check:privacy`, `npm run test:all` y `npm run build:web`. En Windows x64, genera además la demo con `npm run portable`. Comprueba el ZIP extraído y verifica que el HTML de la web sea idéntico al del paquete. Usa una etiqueta que coincida con la versión de package.json. Marca los candidatos como versiones preliminares.
+
+## Web
+
+El juego es estático y abre directamente en el navegador. Para GitHub Pages se puede desplegar el contenido de `dist/web/` en la raíz de una rama `gh-pages` y seleccionar esa rama en Settings → Pages. En Vercel selecciona Other, comando `npm run build:web` y salida `dist/web`. Evita servir `dist/`, que contiene resultados de pruebas y otros artefactos.
+
+Revisa primero [los avisos y permisos](../AVISOS.md). Los archivos de una web pública pueden descargarse. No uses archivos de compilaciones personales para publicar ni para crear capturas públicas.
+
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) · [Configuración de Vercel](https://vercel.com/docs/builds/configure-a-build)

@@ -1,0 +1,44 @@
+{
+  "name": "invierno",
+  "version": "1.1.0-rc.4",
+  "description": "Paseo invernal en primera persona con Three.js, jugable sin conexión.",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "build:web": "npm run build && node tools/web.cjs",
+    "dev": "node tools/serve.cjs",
+    "windows": "npm run build && node tools/windows.cjs",
+    "test:pausa": "npm run build && node tests/pausa.cjs",
+    "test": "npm run build && node tests/walk.cjs",
+    "test:all": "npm test && node tests/interacciones.cjs && node tests/pausa.cjs && node tests/casa.cjs && node tools/visor.cjs && node tests/visor.cjs",
+    "album:shots": "npm run build && node tests/casa.cjs --album",
+    "test:visual": "npm run build && node tests/casa.cjs && node tests/weather.cjs",
+    "gallery": "npm run build && node tools/gallery.cjs",
+    "export:source": "node tools/exportar.cjs",
+    "check:privacy": "node tools/exportar.cjs --check",
+    "assets:audit": "node tools/audit.cjs",
+    "benchmark": "npm run build && node tools/benchmark.cjs",
+    "build:local": "node tools/build.cjs local",
+    "build:personal": "node tools/build.cjs personal",
+    "dev:local": "node tools/serve.cjs local",
+    "dev:personal": "node tools/serve.cjs personal",
+    "windows:local": "npm run build:local && node tools/windows.cjs local",
+    "windows:personal": "npm run build:personal && node tools/windows.cjs personal",
+    "vinilos": "node tools/preparar-vinilos.cjs",
+    "test:editions": "npm run build && npm run build:local && npm run build:personal && node tests/ediciones.cjs",
+    "portable": "npm run windows && node tools/portable.cjs",
+    "portable:local": "npm run windows:local && node tools/portable.cjs local",
+    "portable:personal": "npm run windows:personal && node tools/portable.cjs personal"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "three": "^0.180.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

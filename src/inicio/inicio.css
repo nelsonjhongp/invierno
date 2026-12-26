@@ -1,0 +1,17 @@
+#titulo{position:fixed;inset:0;pointer-events:none;color:#fff6e5;text-align:center;text-shadow:0 2px 12px #171728aa;background:linear-gradient(#10182a33,transparent 66%,#0c142344);font:clamp(26px,min(9vh,11vw),115px) Georgia,serif}
+#titulo h1{position:absolute;top:45%;width:100%;margin:0;font:inherit;line-height:1;letter-spacing:.105em;text-indent:.105em}
+#titulo .marca{position:absolute;top:59%;width:100%;display:flex;justify-content:center;align-items:center;gap:.7em;font-size:.25em;color:#eed6ac}
+.marca i{width:3.4em;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.marca i:last-child{transform:rotate(180deg)}
+#titulo.tipo1 h1{font-size:.74em;letter-spacing:.23em;text-transform:uppercase}
+#titulo.tipo2 h1{font-style:italic;letter-spacing:.01em;font-size:1.12em}
+#titulo.tipo3 h1{font:300 .63em 'Segoe UI',sans-serif;letter-spacing:.27em;text-transform:lowercase}
+#titulo.tipo3 .marca{display:none}
+body>button.comenzar{z-index:1;padding:0;background:none;color:transparent;text-shadow:none}
+#titulo span{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;font:clamp(14px,2.25vh,23px) Georgia,serif;letter-spacing:.14em;padding:9px 16px;text-shadow:0 1px 5px #111}
+#titulo span:after{content:'';display:block;margin:6px auto;height:1px;background:#f0d8b1;width:22%;transition:width .45s}
+body>button.comenzar:is(:focus-visible,:hover)~#titulo span:after{width:90%}
+body[data-carga] #titulo span:after{opacity:0}
+body[data-carga]>button{cursor:progress}
+
+body[data-carga] #titulo span{font:var(--texto-juego);letter-spacing:.03em}

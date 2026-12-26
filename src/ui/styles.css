@@ -1,0 +1,23 @@
+:root{--texto-juego:clamp(15px,1.82vh,18px) system-ui;--rotulo-juego:clamp(12px,1.6vh,14px) system-ui}
+.hud,.overlay{position:fixed;color:#eee9df;font:var(--texto-juego);text-align:center;pointer-events:none;letter-spacing:.03em;text-shadow:0 1px 6px #111}
+ .hud:not(.comment){transform:translate(-50%,-50%);border-radius:6px;background:#17191bc9;padding:.42em .75em;max-width:90vw;width:max-content}
+ .comment{inset:0;background:linear-gradient(transparent 68%,#10141b9c);padding:0 5vw;line-height:1.5;animation:appear .32s}
+ .comment span{position:absolute;inset:89% 5% auto;transform:translateY(-50%)}
+ .hud kbd,.overlay kbd,#pausa kbd{font:600 .82em system-ui;display:inline-block;border:1px solid #fff7;border-radius:4px;padding:.08em .44em;margin:.15em .25em}
+ .overlay{inset:0;background:linear-gradient(transparent 65%,#10141bc4),radial-gradient(#29181112,#140f0d70);backdrop-filter:blur(2px);display:grid;grid-template-rows:10% 73% 17%;place-items:center;animation:appear .36s}
+ .overlay[hidden]{display:none}
+ .overlay header{font-size:.82em;letter-spacing:.19em;text-transform:uppercase}
+ .overlay footer{max-width:96vw;text-wrap:balance;line-height:1.8;font-size:clamp(12px,1.3vw,15px)}
+ .albums{position:relative;width:100%;height:100%;perspective:1150px;overflow:hidden;--size:min(49vh,46vw)}
+ .album{position:absolute;left:50%;top:46%;width:var(--size);transform:translate(-50%,-50%) translateX(calc(var(--shift)*var(--size))) rotateY(var(--turn)) scale(var(--zoom));transition:transform .42s cubic-bezier(.22,.78,.24,1),opacity .36s;opacity:var(--opacity);z-index:var(--order)}
+ .album img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 8px 22px #0008;display:block;position:relative;border-radius:2px}
+ .album strong{display:block;font:italic 1.48em Georgia;margin:.44em 0 .16em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .album:not(.chosen) :is(strong,span){visibility:hidden}
+ .album span{font-size:.89em}
+ .playing:before{content:"";position:absolute;top:2%;left:2%;width:95%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#dac686 1%,#9d3729 2% 20%,transparent 21%),repeating-radial-gradient(#151519,#353537 2px,#16151b 4px);animation:slide .85s both}
+ .playing{transform:translate(-75%,-50%)}
+ .albums:has(.playing) .album:not(.playing){opacity:0}
+ @keyframes slide{to{transform:translateX(68%)}}
+ @keyframes appear{from{opacity:0;translate:0 14px}}
+
+ @media(max-aspect-ratio:4/5){.albums{--size:61vw}}

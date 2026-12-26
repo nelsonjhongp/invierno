@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invierno · Exterior</title>
+<style>
+body{max-width:1070px;margin:4vh auto;padding:0 4vw;background:#131e21;color:#f2eee3;font:15px system-ui}
+h1,h2{font:normal clamp(27px,4vw,42px) Georgia;margin:.38em 0}
+h2{font-size:26px;margin:1.6em 0 .7em}
+small{letter-spacing:.22em;color:#e1bc84}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:1.2em 0 1em}
+button{border:1px solid #637779;border-radius:5px;padding:.55em 1em;background:transparent;color:inherit;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#f2d5aa;color:#211a12}
+img{width:100%;border-radius:5px;display:block;aspect-ratio:16/9}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:1.5em}
+figure{margin:0}figcaption{margin-top:.5em;color:#dcceba}
+main{position:relative;--pos:34%}main img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+label{position:absolute;inset:0}
+label:before{content:"";position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:white;box-shadow:0 0 6px #000}
+label:after{content:"↔";position:absolute;left:var(--pos);top:50%;translate:-50% -50%;background:white;border-radius:50%;width:36px;line-height:36px;text-align:center;color:#162121;font-size:22px;pointer-events:none}
+input{opacity:0;cursor:ew-resize;height:100%;width:100%;margin:0}
+main:focus-within{outline:2px solid #e1bc84}
+aside{display:flex;justify-content:space-between;margin-top:.5em}
+</style>
+<small>INVIERNO　/　EXTERIOR 01</small>
+<h1>La cabaña bajo la nieve</h1>
+Capturas del juego en Chrome. Arrastra el separador para comparar cada vista.
+<nav></nav>
+<main><img alt="Estado anterior"><img alt="Exterior actualizado"><label><input type="range" aria-label="Comparar antes y después" value="34"></label></main>
+<aside><span>Antes</span><span>Ahora</span></aside>
+<h2>De cerca</h2><section></section>
+<script>
+const choices=[['fachada','Sendero'],['porche','Porche'],['puerta','Puerta'],['lateral','Lateral'],['leñero','Leñero'],['trasera','Abeto'],['jardin','Rocas y arbustos']]
+const panel=document.querySelector('main')
+panel.querySelector('input').oninput=e=>panel.style.setProperty('--pos',e.target.value+'%')
+function select(i){
+ const name=choices[i][0]
+ panel.children[0].src='antes-'+name+'.jpg'
+ panel.children[1].src=name+'.jpg'
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+choices.forEach(([,label],i)=>{
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);document.querySelector('nav').append(b)
+})
+select(1)
+for(const [name,title] of [['corona1','Ramitas, piñas y lazo'],['abierta','La corona acompaña a la puerta'],['felpudo','Felpudo y bordes de nieve'],['leñero','Leña bajo el alero']]){
+ document.querySelector('section').insertAdjacentHTML('beforeend','<figure><a href="'+name+'.jpg"><img alt="'+title+'" src="'+name+'.jpg"></a><figcaption>'+title+'</figcaption></figure>')
+}
+</script></html>

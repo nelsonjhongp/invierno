@@ -1,0 +1,74 @@
+.overlay:has(.albums){
+ grid-template-rows:11% 64% 25%;pointer-events:auto;
+ background:radial-gradient(ellipse at 50% 39%,#301d1459,#100c09cd 85%);backdrop-filter:blur(5px);
+ --ink:#f4ede0;--gold:#f0ce94;color:var(--ink)
+}
+.overlay:has(.albums) header{display:flex;align-items:center;gap:1em;letter-spacing:.19em;font:var(--rotulo-juego);z-index:2}
+.overlay:has(.albums) header small{color:var(--gold);letter-spacing:.1em;font-size:1em}
+.overlay:has(.albums) header em{position:absolute;top:7.6%;left:50%;transform:translateX(-50%);text-transform:none;letter-spacing:.06em;color:var(--gold);font:italic 1.12em Georgia}
+.overlay .albums{--size:min(45vh,45vw);overflow:visible}
+.overlay .album{top:42%;height:var(--size);cursor:pointer;transition:transform .5s cubic-bezier(.23,.77,.22,1),opacity .43s}
+.album .jacket{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .56s cubic-bezier(.3,.05,.2,1);box-shadow:0 16px 32px #090403aa}
+.album.turned .jacket{transform:rotateY(180deg)}
+.album .jacket img,.reverse{backface-visibility:hidden;position:absolute;inset:0;border-radius:2px}
+.album .jacket img{box-shadow:inset 0 0 0 1px #fff4;user-select:none;-webkit-user-drag:none}
+.album .reverse{
+ transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;
+ padding:6%;text-align:left;color:#fff4da;background:linear-gradient(120deg,#462d2075,#201811da),var(--paper),#583c2d;
+ background-blend-mode:normal,multiply,normal;box-shadow:inset 0 0 0 1px #ede1ce40,inset 0 0 18px #0005;
+ font:clamp(11px,calc(var(--size)*.049),21px)/1.25 Georgia;text-shadow:none;cursor:default
+}
+.reverse{overflow:hidden;isolation:isolate}
+.reverse:before{content:"";position:absolute;inset:-12%;background:var(--art) center/cover;filter:blur(20px) brightness(.52);opacity:.65;z-index:-1}
+.reverse h3{font:italic 1.48em/1.05 Georgia;margin:.25em 0 .6em}
+.reverse>small{text-transform:uppercase;letter-spacing:.16em;font: .74em system-ui}
+.reverse>small:last-child{text-align:center;margin-top:auto;font-size:.62em}
+.reverse>small:first-child{margin-top:auto}
+.reverse button{padding:.58em .28em;display:flex;align-items:center;gap:.55em;color:inherit;background:none;border:0;border-top:1px solid #fff3;font:inherit;text-align:left;cursor:pointer}
+.reverse button:last-of-type{border-bottom:1px solid #fff3}
+.reverse button small{font: .78em system-ui;font-variant-numeric:tabular-nums}
+.reverse button small:last-child{margin-left:auto}
+.reverse button[aria-pressed=true]{background:#fff0c524;color:#ffdb91}
+.reverse button:hover{background:#fff2}
+.overlay .album strong{font:italic clamp(17px,3.65vh,36px)/1.1 Georgia;margin:.47em -18vw .15em;pointer-events:none}
+.overlay .album>span{font:clamp(12px,1.87vh,18px) system-ui;letter-spacing:.07em;opacity:.85}
+.overlay:has(.albums) footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;z-index:2;
+ max-width:100%;width:100%;background:radial-gradient(ellipse,#110e0cbd,transparent 68%);font:var(--texto-juego);text-shadow:0 1px 5px #000}
+.commands,.pair,.pista{display:flex;align-items:center;justify-content:center}
+.commands{flex-wrap:wrap;gap:0 clamp(8px,1.8vw,32px)}
+.overlay:has(.albums) footer button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;padding:.42em .18em;gap:.33em;text-shadow:inherit}
+.commands kbd{margin:0 .15em;min-width:1em;padding:.15em .32em;line-height:1.25}
+.pair button:last-of-type{margin-right:.28em}
+.overlay:has(.albums) footer button:hover,.pair:hover{color:var(--gold)}
+.pista{font-variant-numeric:tabular-nums;gap:.8em;color:var(--gold);min-height:2em}
+.pista small{color:#e4d6be;font-size:.88em}
+.overlay:has(.albums) footer .step{font:26px/1 Georgia;padding:0 .45em;min-height:32px}
+.overlay:has(.playing) footer{visibility:hidden}
+.overlay .playing{transform:translate(-80%,-50%)}
+@media(max-height:490px){
+ .overlay .albums{--size:min(39vh,44vw)}
+ .overlay .album strong{margin-top:.3em;font-size:16px}
+ .overlay:has(.albums) footer{gap:1vh;font-size:12px}
+ .overlay:has(.albums) header em{position:static;transform:none}
+ .reverse{padding:4%;font-size:clamp(9px,2.8vh,12px)}
+ .reverse h3{margin:.1em 0 .35em}
+ .reverse>small:last-child{display:none}
+ .reverse>small:first-child{margin:0}
+ .reverse button{padding:.32em .18em}
+}
+@media(max-aspect-ratio:4/5){
+ .overlay .albums{--size:min(66vw,44vh)}
+ .overlay .album strong{font-size:clamp(17px,5vw,26px);margin-inline:-13vw;white-space:normal}
+ .overlay:has(.albums){grid-template-rows:14% 55% 31%}
+ .overlay:has(.albums) header em{top:10%}
+ .commands{max-width:94%;gap:.4em 1em}
+ .pista{font-size:13px;gap:.5em}
+ .overlay:has(.albums) footer{gap:2vh;justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.overlay .album,.album .jacket{transition:none}}
+.tiempo-disco{display:flex;align-items:center;gap:10px;margin:2px auto 5px;max-width:280px;font:12px/1.6 system-ui;font-variant-numeric:tabular-nums;color:#eee4d2}
+.tiempo-disco>span{height:2px;background:#fff4;flex:1}
+.tiempo-disco i{display:block;position:relative;width:var(--time);height:100%;background:#efe0bf}
+.tiempo-disco i:after{content:"";position:absolute;right:-3px;top:-2px;background:#ffda95;width:6px;height:6px;border-radius:50%}
+.cambio-disco{position:fixed;pointer-events:none;bottom:6%;width:100%;text-align:center;font:italic 18px Georgia;color:#ffefd3;text-shadow:0 1px 4px #000,0 0 10px #000;opacity:0}
+body:has(.overlay:not([hidden])) .cambio-disco,.hud:not([hidden])~.cambio-disco{visibility:hidden}

@@ -1,0 +1,70 @@
+{
+  "Abeto": {
+    "tris": 430,
+    "parts": [
+      41,
+      40,
+      33,
+      31,
+      29,
+      28,
+      28,
+      25,
+      25,
+      19,
+      17
+    ],
+    "boundary": 176,
+    "nonmanifold": 176,
+    "degenerate": 0,
+    "original": 2048,
+    "size": 256
+  },
+  "MeiMei-34-intermedia": {
+    "tris": 2364,
+    "parts": [
+      1184
+    ],
+    "boundary": 0,
+    "nonmanifold": 0,
+    "degenerate": 0,
+    "original": 2048,
+    "size": 512
+  },
+  "Meowl": {
+    "tris": 2294,
+    "parts": [
+      1149
+    ],
+    "boundary": 0,
+    "nonmanifold": 0,
+    "degenerate": 0,
+    "original": 2048,
+    "size": 512
+  },
+  "Muneco": {
+    "tris": 1260,
+    "parts": [
+      632
+    ],
+    "boundary": 0,
+    "nonmanifold": 0,
+    "degenerate": 0,
+    "original": 2048,
+    "size": 256
+  },
+  "Valla": {
+    "tris": 508,
+    "parts": [
+      103,
+      97,
+      33,
+      29
+    ],
+    "boundary": 0,
+    "nonmanifold": 0,
+    "degenerate": 0,
+    "original": 2048,
+    "size": 256
+  }
+}

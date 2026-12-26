@@ -1,0 +1,9 @@
+# Fachada y jardín · Ronda 1
+
+Integración en el juego principal, pendiente de elección visual. La galería de dist/porche/galeria.html reúne las vistas de Chrome con cámara y tiempo de nieve fijados. Las capturas no incluyen la interfaz ni el humo. El control inicial se tomó antes de integrar los grupos nuevos.
+
+- La fachada a 9,7 m y el porche a 5,3 m conservan el farol como luz principal. La corona de src/casa/porche.js está anclada a la puerta. Se compararon factores 0,85, 1 y 1,15 desde el porche y ocho ángulos delante de la hoja. La escala 1 mide unos 70 cm de ancho. Al ver el aro expuesto se redujo su sección y se añadieron ramitas tangentes. El felpudo parte de la cota 0,15 m de la tarima. Los carámbanos se concentran en los extremos. La vista de arcilla mantiene los recortes de follaje.
+- En src/casa/lenero.js el frente de la pila mira hacia el oeste. La cubierta desciende hacia fuera. Se variaron cortes, profundidad y tono y se bajaron los dos troncos en la nieve. El apoyo de los postes penetra el terreno para absorber el desnivel. Las tomas sin-contacto y leñero comparan la oclusión del parche completo con cámara fija.
+- En src/casa/jardin.js el abeto, las cinco rocas y los grupos de ramas usan la altura del parche y una sombra de contacto estática. El abeto reutiliza la copa de Arboleda y las rocas comparten los perfiles y el material de la ruta.
+- Mallas Three.js nativas, sin GLB nuevo. Las cuatro agrupaciones suman 36 mallas y 23 735 triángulos incluyendo las instancias. Ver dist/porche/medidas.json. No se midieron FPS ni se simuló acumulación dinámica de nieve.
+- Para repetir, ejecuta node experiments/porche/revisar.cjs --antes y después node experiments/porche/revisar.cjs. La primera orden reconstruye el control omitiendo los tres sistemas. Para comprobar el juego usa npm test y node tests/interacciones.cjs. La prueba del recorrido atraviesa la puerta en ambos sentidos.
