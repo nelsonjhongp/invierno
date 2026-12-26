@@ -2,7 +2,7 @@
 (() => {
   let en=false
   try{en=localStorage.getItem('invierno.lang')==='en'}catch{}
-  const juego = __RECURSO__
+  const juego = document.currentScript.dataset.juego
   const cubierta = document.querySelector('#cargando')
   const mensaje = cubierta.querySelector('span')
   const barra = document.createElement('progress')
@@ -14,7 +14,8 @@
     const titulo = document.querySelector('#titulo span')
     if(titulo && valor < 100) titulo.after(barra)
     if(valor === 100) barra.remove()
-    ;(titulo || mensaje).textContent = etapa + ' · ' + valor + ' %'
+    const destino = titulo || mensaje
+    destino.textContent = etapa + ' · ' + valor + ' %'
   }
 
   const fallos = new Set()
@@ -108,7 +109,7 @@
   async function abrir(){
     progreso(0,en?'Downloading':'Descargando')
     try {
-      const bytes = await descargar(juego,'high',n=>progreso(n,en?'Downloading':'Descargando'))
+      const bytes = await descargar(JSON.parse(juego),'high',n=>progreso(n,en?'Downloading':'Descargando'))
       progreso(81,en?'Preparing the scene':'Preparando la escena')
       const script = document.createElement('script')
       script.src = URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}))
@@ -127,5 +128,5 @@
       boton.focus()
     }
   }
-  abrir()
+  if(juego) abrir()
 })()

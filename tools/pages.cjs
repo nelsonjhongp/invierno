@@ -32,7 +32,7 @@ module.exports = function pages(html){
   const js = html.slice(start+8,pos)+',collection='+JSON.stringify(discos)+
     html.slice(end,footer).replace('</script><script>',';\n')
   const juego = recurso('invierno',Buffer.from(js),'js')
-  const inicio = fs.readFileSync('tools/inicio-web.js','utf8').replace('__RECURSO__',JSON.stringify(juego))
+  const inicio = fs.readFileSync('tools/inicio-web.js','utf8')
   const tags = fs.readFileSync('tools/portada.html','utf8')
   const css = `
   progress,#cargando button{position:absolute;left:50%;transform:translateX(-50%);bottom:11%;width:min(54vw,285px)}
@@ -45,7 +45,7 @@ module.exports = function pages(html){
   `
   const head = html.slice(0,start).replace('</title>','</title>'+tags+
     '<link rel="icon" href="favicon.ico">').replace('</style>',css+'</style>')
-  write('index.html',head+'<script>'+inicio+html.slice(footer))
+  write('index.html',head+`<script data-juego='${JSON.stringify(juego)}'>`+inicio+html.slice(footer))
   fs.copyFileSync('docs/media/Fachada.jpg',dir+'/portada.jpg')
   fs.copyFileSync('dist/navidad/invierno.ico',dir+'/favicon.ico')
   // Lista cerrada para publicar solo los recursos de esta compilación.

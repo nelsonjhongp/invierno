@@ -1,7 +1,9 @@
 const {buildSync}=require('esbuild')
 const assert=require('node:assert/strict')
-const source=buildSync({stdin:{contents:"export {discos} from './src/audio/discos.js';export {turntable} from './src/audio/turntable.js'",resolveDir:process.cwd()},format:'cjs',bundle:true,write:false}).outputFiles[0].text
-const {discos,turntable}=new Function('module',source+';return module.exports')({})
+const path=require('node:path')
+const salida=path.resolve('dist/qa/discos-test.cjs')
+buildSync({stdin:{contents:"export {discos} from './src/audio/discos.js';export {turntable} from './src/audio/turntable.js'",resolveDir:process.cwd()},format:'cjs',bundle:true,outfile:salida})
+const {discos,turntable}=require(salida)
 async function test(){
  const llamadas=[],buffers={song:{duration:30}},fuentes=[]
  const ctx={currentTime:0,decodeAudioData:async()=>({duration:5}),
