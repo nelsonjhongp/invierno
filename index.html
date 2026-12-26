@@ -30,12 +30,14 @@
   body[data-carga] #titulo span{width:90%;text-align:center}
   </style><button disabled></button><div id="cargando" role="status"><i aria-hidden="true">❄</i><strong>INVIERNO</strong><span>Cargando…</span></div><script>// Arranque exclusivo de Pages. El HTML autónomo conserva sus pistas integradas.
 (() => {
-  const juego = {"url":"invierno-e700efa0ea72c6d35a62.js","sha":"e700efa0ea72c6d35a629f5c316fa696a24487e1b9e3d4f0866cf681502229e7","size":19703634}
+  let en=false
+  try{en=localStorage.getItem('invierno.lang')==='en'}catch{}
+  const juego = {"url":"invierno-5878c946a249f0a74334.js","sha":"5878c946a249f0a74334f7d59120c98818f415fac1f6096f1c2226d0eb0bd382","size":19711479}
   const cubierta = document.querySelector('#cargando')
   const mensaje = cubierta.querySelector('span')
   const barra = document.createElement('progress')
   barra.max = 100
-  barra.setAttribute('aria-label','Carga de Invierno')
+  barra.setAttribute('aria-label',en?'Loading Invierno':'Carga de Invierno')
   cubierta.append(barra)
   function progreso(valor,etapa){
     barra.value = valor
@@ -46,8 +48,11 @@
   }
 
   const fallos = new Set()
-  async function descargar(archivo, prioridad, avance){
+  async function descargar(archivo, prioridad, avance, signal){
     const control = new AbortController()
+    const cancelar=()=>control.abort()
+    signal?.throwIfAborted()
+    signal?.addEventListener('abort',cancelar,{once:true})
     let espera
     function vigilar(){
       clearTimeout(espera)
@@ -79,35 +84,62 @@
     } catch(error){
       fallos.add(archivo.url)
       throw error
-    } finally { clearTimeout(espera) }
+    } finally { clearTimeout(espera);signal?.removeEventListener('abort',cancelar) }
   }
 
-  // Una sola pista anticipada. El navegador administra el resto de la caché.
-  let siguiente
+  // Una precarga especulativa y hasta 16 MB de audio comprimido reciente.
+  const cache=new Map()
+  let bytes=0, previa
+  function guardar(id,datos){
+    if(cache.has(id))return
+    cache.set(id,datos)
+    bytes+=datos.byteLength
+    while(bytes>16000000){
+      const key=cache.keys().next().value
+      bytes-=cache.get(key).byteLength
+      cache.delete(key)
+    }
+  }
+  function prever(s){
+    if(!s?.archivo || navigator.connection?.saveData || cache.has(s.id) || previa?.id===s.id)return
+    previa?.control.abort()
+    const control=new AbortController()
+    const tarea={id:s.id,control,progress:null}
+    previa=tarea
+    tarea.datos=descargar(s.archivo,'low',n=>tarea.progress?.(n),control.signal)
+      .then(datos=>{guardar(s.id,datos);return datos}).catch(()=>null)
+      .finally(()=>{if(previa===tarea)previa=null})
+  }
   window.inviernoWeb = {
-    progreso,
-    anticipar(discos){
-      if(navigator.connection?.saveData || siguiente) return
-      const s = discos.flatMap(d=>d.songs).find(s=>s.archivo)
-      if(!s) return
-      siguiente = {id:s.id,datos:descargar(s.archivo,'low').catch(()=>null)}
-    },
-    async pista(s){
-      if(siguiente?.id === s.id){
-        const carga = siguiente
-        siguiente = null
-        const datos = await carga.datos
-        if(datos) return datos
+    progreso,prever,
+    anticipar(discos){prever(discos.flatMap(d=>d.songs).find(s=>s.archivo))},
+    async pista(s,avance,signal){
+      let datos=cache.get(s.id)
+      if(!datos&&previa?.id===s.id){
+        const tarea=previa
+        previa=null
+        tarea.progress=avance
+        const abort=()=>tarea.control.abort()
+        signal?.addEventListener('abort',abort,{once:true})
+        datos=await tarea.datos
+        signal?.removeEventListener('abort',abort)
       }
-      return descargar(s.archivo,'high')
+      signal?.throwIfAborted()
+      if(!datos){
+        previa?.control.abort()
+        datos=await descargar(s.archivo,'high',avance,signal)
+        guardar(s.id,datos)
+      }
+      avance?.(90)
+      return datos.slice(0) // decodeAudioData transfiere el búfer
     }
   }
 
   async function abrir(){
-    progreso(0,'Descargando')
+    progreso(0,en?'Downloading':'Descargando')
     try {
-      const bytes = await descargar(juego,'high',n=>progreso(n,'Descargando'))
-      progreso(81,'Preparando la escena')
+      const bytes = await descargar(juego,'high',n=>progreso(n,en?'Downloading':'Descargando'))
+      progreso(81,en?'Preparing the scene':'Preparando la escena')
       const script = document.createElement('script')
       script.src = URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}))
       await new Promise((ok,fallo)=>{
@@ -117,9 +149,9 @@
       }).finally(()=>URL.revokeObjectURL(script.src))
     } catch(error){
       console.error(error)
-      mensaje.textContent = 'No se pudo cargar el juego. Revisa tu conexión.'
+      mensaje.textContent = en?'Unable to load. Check your connection.':'No se pudo cargar el juego. Revisa tu conexión.'
       const boton = document.createElement('button')
-      boton.textContent = 'Reintentar'
+      boton.textContent = en?'Retry':'Reintentar'
       boton.onclick = ()=>{ boton.replaceWith(barra); abrir() }
       barra.replaceWith(boton)
       boton.focus()

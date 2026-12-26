@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invierno · Cuaderno de creación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4efe3;color:#1b3132;font:18px/1.55 Georgia,serif}
+header{background:linear-gradient(90deg,#10242bf2,#15273394 45%,transparent),url(media/Fachada.jpg) center 49%/cover;color:#fff8e7;padding:28px 7vw 6vw}
+nav,footer,.row,aside{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+nav,small,button,aside,footer{font:600 12px/1.5 'Trebuchet MS',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+nav{padding-bottom:8vw}a,button{color:inherit;text-underline-offset:6px}
+button{cursor:pointer;border:1px solid;background:transparent;padding:8px 14px}
+button:hover,button[aria-pressed=true]{background:#274344;color:#fff8e7}
+h1,h2{font-weight:400;line-height:1.04;letter-spacing:-.04em;margin:16px 0}
+h1{font-size:clamp(52px,7vw,114px)}h2{font-size:clamp(36px,4.4vw,78px)}
+header p{max-width:440px}main,footer{width:min(86%,1150px);margin:auto}
+section{padding:clamp(40px,6vw,92px) 0;border-bottom:1px solid #b8b1a0}
+small{color:#8c4936}header small{color:#ffdda7}
+p{max-width:60ch}img{display:block;width:100%}
+#compare{position:relative;--cut:45%;margin:28px 0 14px}
+#color{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+#compare:after{content:'';position:absolute;left:var(--cut);inset-block:0;width:2px;background:#ffedcd;pointer-events:none}
+input{flex:1;min-width:50px;accent-color:#8c4936;cursor:ew-resize}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+#photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+#photos button{padding:0;border:none}#photos button:hover{outline:3px solid #8c4936;outline-offset:3px}
+dialog{width:min(94vw,1070px);color:#fff8e7;background:#17292b;padding:16px;border:none}
+dialog::backdrop{background:#091419d9}dialog img{max-height:73vh;object-fit:contain;margin-bottom:14px}
+footer{padding:40px 0 60px}
+@media(max-width:680px){.grid,#photos{grid-template-columns:1fr}header{background-position:58% center}nav{padding-bottom:62px}body{font-size:16px}aside{gap:6px;flex-wrap:nowrap}button{padding:7px}}
+</style>
+<header><nav><a href="https://nelsonjhongp.github.io/invierno/">❄　Invierno</a><button id="language">English</button></nav>
+<small data-en="Making of　 /　 3D studies">Proceso　 /　 Estudios 3D</small>
+<h1 data-en="Sketchbook">Cuaderno<br>de creación</h1>
+<p data-en="A raised paw, four views of a wing and a light in the snow. A Christmas gift takes shape.">Una pata levantada, cuatro vistas de un ala y una luz entre la nieve. Así tomó forma un regalo de Navidad.</p></header>
+<main>
+<section><small data-en="01　 /　 Form & texture">01　 /　 Forma y textura</small>
+<h2 data-en="Meowl, from every angle">Meowl, desde todos los ángulos</h2>
+<p data-en="Move the slider to see where the feathers meet the fur. In Blender we checked that both feet touched the table while the wings and tail stayed clear.">Mueve el control para descubrir dónde se unen las plumas y el pelaje. En Blender se comprobó que ambas patas tocaran la mesa y que las alas y la cola quedaran en el aire.</p>
+<div id="compare"><img src="media/meowl-arcilla.jpg" alt="Meowl · Blender"><img id="color" src="media/meowl-color.jpg" alt="Meowl · UV"></div>
+<aside><label for="cut" data-en="Clay">Arcilla</label><input type="range" id="cut" min="0" max="100" value="45"><label for="cut" data-en="Texture">Textura</label></aside>
+</section>
+<section class="grid"><div><small data-en="02　 /　 Four studies">02　 /　 Cuatro estudios</small><h2 data-en="Mei Mei says hello">Mei Mei saluda</h2>
+<p data-en="Read the rows from top to bottom. The nose gained depth by moving vertices. The mouth stayed painted. In the final pass, soft shadows separate the paw from the chest.">Lee las filas de arriba abajo. La nariz ganó volumen al desplazar los vértices y la boca se mantuvo pintada. En la última prueba las sombras suaves separan la pata del pecho.</p>
+<button data-en="Shape" aria-pressed="true" data-mei="arcilla">Volumen</button> <button data-en="Details" aria-pressed="false" data-mei="detalle">Detalles</button>
+</div><img id="mei" src="media/mei-arcilla.jpg" loading="lazy" alt="Mei Mei · I—IV"></section>
+<section><small data-en="03　 /　 Inside the game">03　 /　 Dentro del juego</small>
+<h2 data-en="From the trail to the fire">Del sendero al fuego</h2>
+<p data-en="Open a still to explore the scene. These are actual game and Three.js viewer captures. The record player uses Web Audio to muffle the music behind the closed door.">Abre una imagen para explorar la escena. Son capturas reales del juego y del visor de Three.js. El tocadiscos usa Web Audio para amortiguar la música cuando la puerta está cerrada.</p>
+<div id="photos"></div></section>
+</main>
+<dialog><img alt=""><div class="row"><button id="prev" aria-label="Anterior / Previous">←</button><span></span><button id="next" aria-label="Siguiente / Next">→</button><button id="close" data-en="Close">Cerrar</button></div></dialog>
+<footer><a href="https://nelsonjhongp.github.io/invierno/" data-en="Play Invierno →">Jugar Invierno →</a><a href="https://github.com/nelsonjhongp/invierno/blob/main/docs/CREACION.md" data-en="Production notes (ES)">Bitácora técnica</a></footer>
+<script>
+const $=s=>document.querySelector(s), modal=$('dialog')
+const list=[['sendero','El sendero','The trail'],['Fachada','El porche','The porch'],['Mei','Mei Mei','Mei Mei'],['Meowl','Meowl','Meowl'],['Juntos','La chimenea','The hearth'],['libro','El álbum','The album'],['meowl-orejas','Estudio de orejas','Ear study']]
+let index=0,en=false
+function show(i){
+ index=(i+list.length)%list.length
+ const entry=list[index],caption=entry[en?2:1]
+ modal.querySelector('img').src='media/'+entry[0]+'.jpg'
+ modal.querySelector('img').alt=caption
+ modal.querySelector('span').textContent=(index+1)+' / '+list.length+'　'+caption
+ modal.showModal()
+}
+list.forEach(([file,label],i)=>{
+ const b=document.createElement('button'),img=new Image()
+ img.loading='lazy';img.src='media/'+file+'.jpg';img.alt=label
+ b.append(img);b.onclick=()=>show(i);$('#photos').append(b)
+})
+$('#next').onclick=()=>show(index+1)
+$('#prev').onclick=()=>show(index-1)
+$('#close').onclick=()=>modal.close()
+modal.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+$('#cut').oninput=e=>$('#compare').style.setProperty('--cut',e.target.value+'%')
+const buttons=document.querySelectorAll('[data-mei]')
+buttons.forEach(b=>b.onclick=()=>{
+ $('#mei').src='media/mei-'+b.dataset.mei+'.jpg'
+ buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+})
+$('#language').onclick=()=>{
+ en=!en
+ document.documentElement.lang=en?'en':'es'
+ $('#language').textContent=en?'Español':'English'
+ document.querySelectorAll('[data-en]').forEach(el=>{
+   el.dataset.es??=el.innerHTML
+   el.innerHTML=en?el.dataset.en:el.dataset.es
+ })
+ document.querySelectorAll('#photos img').forEach((img,i)=>img.alt=list[i][en?2:1])
+}
+</script></html>
