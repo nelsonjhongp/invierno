@@ -202,7 +202,9 @@ document.body.append(recapture)
 function capturar(){
  if(!running||actions.panel||document.pointerLockElement||!document.body.requestPointerLock)return
  function fallo(){if(running&&!actions.panel&&!document.pointerLockElement)recapture.hidden=false}
- try{document.body.requestPointerLock()?.catch(fallo)}catch{fallo()}
+ let solicitud
+ try{solicitud=document.body.requestPointerLock()}catch{fallo();return}
+ solicitud?.catch(fallo)
 }
 recapture.onclick=capturar
 function resume(){

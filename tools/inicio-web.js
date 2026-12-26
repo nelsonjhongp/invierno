@@ -123,10 +123,10 @@
       mensaje.textContent = en?'Unable to load. Check your connection.':'No se pudo cargar el juego. Revisa tu conexión.'
       const boton = document.createElement('button')
       boton.textContent = en?'Retry':'Reintentar'
-      boton.onclick = ()=>{ boton.replaceWith(barra); abrir() }
+      boton.onclick = ()=>{ boton.replaceWith(barra); abrir().catch(console.error) }
       barra.replaceWith(boton)
       boton.focus()
     }
   }
-  if(juego) abrir()
+  if(juego) abrir().catch(console.error)
 })()
