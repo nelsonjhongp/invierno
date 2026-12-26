@@ -3,13 +3,17 @@
 | Destino | Qué se entrega |
 | --- | --- |
 | Rama `main` | Fuentes seleccionadas, imágenes del juego, documentación y pruebas. |
-| GitHub Releases | ZIP portable de la demo, HTML autónomo y sumas SHA-256 de la versión. |
-| GitHub Pages o Vercel | El contenido de `dist/web/` generado por `npm run build:web`. |
+| GitHub Releases | EXE y ZIP portable de Navidad, HTML autónomo y sumas SHA-256 de la versión. |
+| GitHub Pages o Vercel | Navidad usa el HTML verificado. Para la demo básica se usa `dist/web/`. |
 | Equipo personal | La colección, los recuerdos y todos los archivos obtenidos con las variantes locales. |
 
 [Jugar en GitHub Pages](https://nelsonjhongp.github.io/invierno/) · [Descargar versiones](https://github.com/nelsonjhongp/invierno/releases)
 
-## Preparar una versión
+## Navidad con música
+
+En el equipo con la biblioteca autorizada, ejecuta `npm run navidad`. Si falla la verificación, detén la entrega y revisa los cambios. El paquete en `dist/navidad/` incluye el HTML y el EXE. Publica únicamente ese HTML como `index.html` en Pages. Conserva los datos personales y las fuentes de la biblioteca fuera de la rama principal.
+
+## Preparar la demo básica
 
 Trabaja en una copia limpia. Con Node.js 24 y Chrome, ejecuta `npm ci`, `npm run check:privacy`, `npm run test:all` y `npm run build:web`. En Windows x64, genera además la demo con `npm run portable`. Comprueba el ZIP extraído y verifica que el HTML de la web sea idéntico al del paquete. Usa una etiqueta que coincida con la versión de package.json. Marca los candidatos como versiones preliminares.
 

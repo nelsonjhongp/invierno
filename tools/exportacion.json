@@ -141,6 +141,7 @@
     "tools/serve.cjs",
     "tools/vinilos.cjs",
     "tools/visor.cjs",
+    "tools/navidad.cjs",
     "tools/web.cjs",
     "tools/windows.cjs",
     "windows/Invierno.cs"

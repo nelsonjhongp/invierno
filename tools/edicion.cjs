@@ -3,6 +3,11 @@ const fs = require('node:fs')
 
 // La edición pública no consulta el entorno local ni examina carpetas hermanas.
 module.exports = function edition(mode = 'public') {
+  if (mode === 'navidad') {
+    const output = 'dist/navidad'
+    return {mode, output, title:'Invierno', local:false, personal:false,
+      html:path.join(output,'Invierno.html'), exe:path.join(output,'Invierno.exe')}
+  }
   if (!['public', 'local', 'personal'].includes(mode)) throw Error('Edición desconocida')
   const personal = mode === 'personal'
   const local = mode !== 'public'

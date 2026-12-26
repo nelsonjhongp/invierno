@@ -10,8 +10,8 @@ Invierno es un proyecto personal de [nelsonjhongp](https://github.com/nelsonjhon
 | Sonido | El registro de desarrollo identifica pasos y efectos del vinilo preparados con Sound. La caricia de la demo utiliza un chirrido sintetizado para el proyecto. |
 | Modelos y texturas | La [bitácora](docs/CREACION.md) documenta la creación de los personajes y materiales. Los estudios del visor se incluyen para las pruebas de geometría. |
 
-Las canciones, portadas y fotografías personales se mantienen fuera del repositorio. La preparación de una biblioteca local no concede permiso para redistribuirla.
+La web y las descargas de Navidad incluyen la selección autorizada de canciones, portadas, cuadros y efectos. Los créditos musicales aparecen en el tocadiscos. Las fotografías personales quedan fuera. La preparación de una biblioteca local no concede permiso para redistribuirla.
 
 ## Alcance de la publicación
 
-El titular del proyecto ha confirmado los permisos para publicar esta demo, sus fuentes y el portable. Esta publicación no concede una licencia general de reutilización de los materiales. Para proponer una adaptación, contacta con el autor por GitHub.
+El titular del proyecto ha confirmado los permisos para publicar Navidad, sus fuentes y el portable. Esta publicación no concede una licencia general de reutilización de los materiales. Para proponer una adaptación, contacta con el autor por GitHub.

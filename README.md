@@ -2,9 +2,9 @@
 
 Un paseo en primera persona por un bosque nevado. Sigue el sendero hasta la luz de la cabaña, deja que se cierre la puerta y escucha cómo cambia el sonido. Dentro hay un álbum, dos compañeros y una carta de Navidad.
 
-**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Descargar para Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.4/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.4/Invierno-1.1.0-rc.4-demo-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.4/Invierno.html)
+**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Descargar para Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno-1.1.0-rc.5-navidad-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.5/Invierno.html)
 
-Para jugar, usa un ordenador con teclado, ratón y WebGL 2. La primera carga descarga unos 14 MB. Pulsa **Comenzar**, avanza con **WASD** e interactúa con **E**.
+Para jugar, usa un ordenador con teclado, ratón y WebGL 2. El HTML pesa 104 MB y puede tardar en abrir la primera vez. Pulsa **Comenzar**, avanza con **WASD** e interactúa con **E**.
 
 ![Sendero hacia la cabaña, captura real en Chrome](docs/media/sendero.jpg)
 
@@ -20,13 +20,13 @@ El proyecto fue creciendo a partir de pequeños gestos. Un personaje levanta la 
 
 ## Jugar sin instalar el proyecto
 
-Si tienes el ZIP portable, extráelo y abre **Invierno.html** en Chrome o **Invierno.exe** en Windows x64. El HTML funciona sin red y sin servidor. El EXE usa .NET Framework 4.8 y WebView2 Runtime y guarda ajustes en el equipo. El paquete de demostración contiene solo el entorno y los sonidos incluidos en el repositorio.
+Si tienes el ZIP portable, extráelo y abre **Invierno.html** en Chrome o **Invierno.exe** en Windows x64. El HTML funciona sin red y sin servidor. El EXE usa .NET Framework 4.8 y WebView2 Runtime y guarda ajustes en el equipo. La web, el EXE y el HTML incluyen los mismos 10 vinilos, 16 canciones, tres cuadros y sonidos de Mei Mei y Meowl.
 
 ## La experiencia recomendada
 
-**Navidad con música local** es la versión para la que se pensó el paseo. La canción se oye a través de la puerta y cambia al entrar. En la sala puedes elegir vinilos, darles la vuelta y descubrir cómo saludan Mei Mei y Meowl.
+**Navidad con música** es la versión para la que se pensó el paseo. La canción se oye a través de la puerta y cambia al entrar. En la sala puedes elegir vinilos, darles la vuelta y descubrir cómo saludan Mei Mei y Meowl.
 
-Este repositorio documenta un proyecto personal. Incluye el código, el entorno y el álbum navideño. Las canciones, las portadas de la colección y las grabaciones de los personajes se cargan desde tu [biblioteca local](docs/EDICIONES.md). Con la biblioteca preparada, ejecuta `npm ci` y `npm run dev:local` para jugar en [localhost:5174](http://127.0.0.1:5174). Para llevarte el juego a otro equipo usa `npm run build:local` y abre el HTML generado en la carpeta de datos.
+Este repositorio documenta un proyecto personal. Incluye el código, el entorno y el álbum navideño. Para recompilar con canciones, portadas y grabaciones de los personajes se necesita una [biblioteca local](docs/EDICIONES.md). Con la biblioteca preparada, ejecuta `npm ci` y `npm run dev:local` para jugar en [localhost:5174](http://127.0.0.1:5174). Para llevarte el juego a otro equipo usa `npm run build:local` y abre el HTML generado en la carpeta de datos.
 
 ## Probar el juego sin biblioteca
 
@@ -49,7 +49,7 @@ Todas las imágenes de esta página son capturas del juego en Chrome.
 
 ## Dos ediciones, un solo proyecto
 
-Navidad funciona con los recursos incluidos. Si tienes una biblioteca local preparada, puedes jugar el mismo paseo con los vinilos y los sonidos de los personajes sin cambiar el álbum navideño. Las imágenes de los marcos se pueden activar aparte. La edición personal añade sus propios recuerdos, carta y láminas.
+La compilación básica desde las fuentes incluye el ambiente. Para jugar con toda la música, abre la web o descarga la edición de Navidad. Si tienes una biblioteca local preparada, puedes jugar el mismo paseo con los vinilos y los sonidos de los personajes sin cambiar el álbum navideño. Las imágenes de los marcos se pueden activar aparte. La edición personal añade sus propios recuerdos, carta y láminas.
 
 | Para jugar | Desarrollo | Compilar para Windows |
 | --- | --- | --- |

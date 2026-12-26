@@ -5,7 +5,8 @@ const {execFileSync} = require('node:child_process')
 const edition = require('./edicion.cjs')(process.argv[2])
 const {version} = require('../package.json')
 const out = edition.output
-const notice = edition.local
+const christmas = edition.mode === 'navidad'
+const notice = christmas ? 'Navidad con música, vinilos y cuadros. Proyecto personal de nelsonjhongp.' : edition.local
   ? 'COPIA PRIVADA. Incluye la biblioteca y puede incluir fotos personales. No compartir.'
   : 'Edición de demostración con sonido ambiental.'
 const notes = [
@@ -20,7 +21,7 @@ const notes = [
   'Consulta Licencias.txt para los avisos de terceros.'
 ]
 fs.writeFileSync(path.join(out,'LEEME.txt'),notes.join('\r\n')+'\r\n')
-const label = edition.local ? 'PRIVADO-' + edition.mode : 'demo'
+const label = christmas ? 'navidad' : edition.local ? 'PRIVADO-' + edition.mode : 'demo'
 const file = 'Invierno-' + version + '-' + label + '-portable.zip'
 const entries = [path.basename(edition.exe),'Invierno.html','LEEME.txt','Licencias.txt']
 execFileSync('tar.exe',['-a','-cf',file,...entries],{cwd:out})
