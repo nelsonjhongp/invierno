@@ -12,6 +12,6 @@ Invierno es un proyecto personal de [nelsonjhongp](https://github.com/nelsonjhon
 
 Las canciones, portadas y fotografías personales se mantienen fuera del repositorio. La preparación de una biblioteca local no concede permiso para redistribuirla.
 
-## Antes de abrir la distribución
+## Alcance de la publicación
 
-Falta confirmar el permiso de redistribución de las referencias utilizadas en los mapas de los personajes, los modelos de estudio y los efectos heredados. Conservar las evidencias de procedencia y sustituir cualquier elemento sin autorización suficiente antes de una publicación pública.
+El titular del proyecto ha confirmado los permisos para publicar esta demo, sus fuentes y el portable. Esta publicación no concede una licencia general de reutilización de los materiales. Para proponer una adaptación, contacta con el autor por GitHub.

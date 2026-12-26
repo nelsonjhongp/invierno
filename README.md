@@ -2,6 +2,10 @@
 
 Un paseo en primera persona por un bosque nevado. Sigue el sendero hasta la luz de la cabaña, deja que se cierre la puerta y escucha cómo cambia el sonido. Dentro hay un álbum, dos compañeros y una carta de Navidad.
 
+**[Jugar en el navegador](https://nelsonjhongp.github.io/invierno/)** · [Descargar para Windows x64](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.4/Invierno.exe) · [Portable ZIP](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.4/Invierno-1.1.0-rc.4-demo-portable.zip) · [HTML sin conexión](https://github.com/nelsonjhongp/invierno/releases/download/v1.1.0-rc.4/Invierno.html)
+
+Para jugar, usa un ordenador con teclado, ratón y WebGL 2. La primera carga descarga unos 14 MB. Pulsa **Comenzar**, avanza con **WASD** e interactúa con **E**.
+
 ![Sendero hacia la cabaña, captura real en Chrome](docs/media/sendero.jpg)
 
 [Ediciones y versiones](docs/EDICIONES.md) · [Cómo se hizo](docs/CREACION.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Personalización](docs/ASSETS.md) · [Estado](docs/ESTADO.md)
@@ -100,4 +104,4 @@ El álbum usa HTML y CSS sobre la escena 3D. Su tapa comparte el estampado con e
 | `npm run check:privacy` | Valida la selección de archivos para exportar |
 | `npm run export:source` | Crea una carpeta nueva de fuentes sin historial dentro de `dist/` |
 
-Consulta [Privacidad y distribución](docs/PRIVACIDAD.md) antes de compartir una copia. Los permisos de redistribución de algunos recursos siguen pendientes de revisión.
+Consulta los [avisos de autoría](AVISOS.md) y la [guía de privacidad](docs/PRIVACIDAD.md) antes de compartir una copia personalizada.

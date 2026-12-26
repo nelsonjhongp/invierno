@@ -27,4 +27,4 @@ En la compilación sin biblioteca local, el disco Viento entre abetos reproduce 
 
 ## Procedencia
 
-La textura Wood049 procede de [ambientCG](https://ambientcg.com/view?id=Wood049) bajo [CC0](https://docs.ambientcg.com/license/). El registro de desarrollo atribuye los nuevos pasos y efectos del vinilo a Sound. La demo usa una caricia sintetizada. Si se configura la clave `pet` en el archivo externo de audio, las versiones locales usan ese efecto. Falta documentar los permisos de distribución de todos los efectos, modelos y texturas derivados. El inventario técnico no concede permisos de uso.
+La textura Wood049 procede de [ambientCG](https://ambientcg.com/view?id=Wood049) bajo [CC0](https://docs.ambientcg.com/license/). El registro de desarrollo atribuye los nuevos pasos y efectos del vinilo a Sound. La demo usa una caricia sintetizada. Si se configura la clave `pet` en el archivo externo de audio, las versiones locales usan ese efecto. Consulta los [avisos de autoría y distribución](../AVISOS.md). El inventario técnico no concede permisos de uso.
