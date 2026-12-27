@@ -28,11 +28,11 @@
   progress::-moz-progress-bar{background:#eed6ac}
   #cargando button{bottom:5%;width:auto;padding:.5em 1.5em;pointer-events:auto;background:#233148;color:#fff6e5;border:1px solid #eed6ac;border-radius:6px;cursor:pointer}
   body[data-carga] #titulo span{width:90%;text-align:center}
-  </style><button disabled></button><div id="cargando" role="status"><i aria-hidden="true">❄</i><strong>INVIERNO</strong><span>Cargando…</span></div><script>// Arranque exclusivo de Pages. El HTML autónomo conserva sus pistas integradas.
+  </style><button disabled></button><div id="cargando" role="status"><i aria-hidden="true">❄</i><strong>INVIERNO</strong><span>Cargando…</span></div><script data-juego='{"url":"invierno-056f9931b10783c6ac70.js","sha":"056f9931b10783c6ac7047fc7c0963eafcf1d72a0ebcf6cd8806785ac08da353","size":19718261}'>// Arranque exclusivo de Pages. El HTML autónomo conserva sus pistas integradas.
 (() => {
   let en=false
   try{en=localStorage.getItem('invierno.lang')==='en'}catch{}
-  const juego = {"url":"invierno-5878c946a249f0a74334.js","sha":"5878c946a249f0a74334f7d59120c98818f415fac1f6096f1c2226d0eb0bd382","size":19711479}
+  const juego = document.currentScript.dataset.juego
   const cubierta = document.querySelector('#cargando')
   const mensaje = cubierta.querySelector('span')
   const barra = document.createElement('progress')
@@ -44,7 +44,8 @@
     const titulo = document.querySelector('#titulo span')
     if(titulo && valor < 100) titulo.after(barra)
     if(valor === 100) barra.remove()
-    ;(titulo || mensaje).textContent = etapa + ' · ' + valor + ' %'
+    const destino = titulo || mensaje
+    destino.textContent = etapa + ' · ' + valor + ' %'
   }
 
   const fallos = new Set()
@@ -138,7 +139,7 @@
   async function abrir(){
     progreso(0,en?'Downloading':'Descargando')
     try {
-      const bytes = await descargar(juego,'high',n=>progreso(n,en?'Downloading':'Descargando'))
+      const bytes = await descargar(JSON.parse(juego),'high',n=>progreso(n,en?'Downloading':'Descargando'))
       progreso(81,en?'Preparing the scene':'Preparando la escena')
       const script = document.createElement('script')
       script.src = URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}))
@@ -152,12 +153,12 @@
       mensaje.textContent = en?'Unable to load. Check your connection.':'No se pudo cargar el juego. Revisa tu conexión.'
       const boton = document.createElement('button')
       boton.textContent = en?'Retry':'Reintentar'
-      boton.onclick = ()=>{ boton.replaceWith(barra); abrir() }
+      boton.onclick = ()=>{ boton.replaceWith(barra); abrir().catch(console.error) }
       barra.replaceWith(boton)
       boton.focus()
     }
   }
-  abrir()
+  if(juego) abrir().catch(console.error)
 })()
 </script><!--
 The MIT License
